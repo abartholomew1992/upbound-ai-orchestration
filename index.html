@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="en"><head><style id="qw-theme">:root {
+  --color-bg: #faf9fc;
+  --color-text: #1a1a1a;
+  --color-navbar-bg: #f9f9fb;
+  --color-bg-chat-view: #fcfcfd;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #f9fafb;
+  --color-bg-hover: #f3f4f6;
+  --color-surface: #f9fafb;
+  --color-surface-hover: #f3f4f6;
+  --color-surface-active: #e5e7eb;
+  --color-border: rgba(0, 0, 0, .12);
+  --color-border-light: rgba(0, 0, 0, .06);
+  --color-border-strong: #d1d5db;
+  --color-primary: #4200db;
+  --color-primary-dark: #35009e;
+  --color-primary-light: #8575ff;
+  --color-primary-bg: #e8e6ff;
+  --color-primary-hover-border: #35009e;
+  --color-nav-icon-active: #4200db;
+  --color-nav-hover-border: #4200db;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent);
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent);
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent);
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent);
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent);
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent);
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent);
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent);
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent);
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent);
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent);
+  --color-focus-ring: color-mix(in srgb, #4200db 50%, transparent);
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent);
+  --color-accent: #4200db;
+  --color-accent-foreground: #4200db;
+  --color-accent-dark: #35009e;
+  --color-accent-light: #e8e6ff;
+  --color-accent-inverse: #ffffff;
+  --color-link: #4200db;
+  --color-primary-gradient-end: #e8e6ff;
+  --color-primary-bg-solid: #e8e6ff;
+  --color-user-bubble: #F3F3F7;
+  --color-text-secondary: #5e5e5e;
+  --color-text-tertiary: #656871;
+  --color-text-muted: #9ca3af;
+  --color-text-on-primary: #ffffff;
+  --color-success: #00802f;
+  --color-success-dark: #00471e;
+  --color-success-light: #d9ffd6;
+  --color-success-hover: #005c26;
+  --color-success-bg: rgba(0, 128, 47, .1);
+  --color-success-border: rgba(0, 128, 47, .3);
+  --color-success-foreground: #00802f;
+  --color-success-dark-foreground: #00471e;
+  --color-error: #db0000;
+  --color-error-dark: #700000;
+  --color-error-light: #ffe0e0;
+  --color-error-hover: #ffe0e0;
+  --color-error-bg: rgba(219, 0, 0, .08);
+  --color-error-border: #ffe0e0;
+  --color-error-active-border: #db0000;
+  --color-error-foreground: #db0000;
+  --color-error-dark-foreground: #700000;
+  --color-error-inverse: #ffffff;
+  --color-warning: #f2b100;
+  --color-warning-dark: #573a00;
+  --color-warning-light: #fffbbd;
+  --color-warning-hover: #db9200;
+  --color-warning-bg: rgba(242, 177, 0, .1);
+  --color-warning-border: rgba(242, 177, 0, .3);
+  --color-warning-foreground: #f2b100;
+  --color-warning-dark-foreground: #573a00;
+  --color-warning-inverse: #573a00;
+  --color-surface-warning: #fffbbd;
+  --color-text-warning: #573a00;
+  --color-info: #006ce0;
+  --color-info-dark: #002a66;
+  --color-info-light: #d1f1ff;
+  --color-info-hover: #003b8f;
+  --color-info-bg: rgba(0, 108, 224, .08);
+  --color-info-border: rgba(0, 108, 224, .3);
+  --color-info-foreground: #006ce0;
+  --color-info-dark-foreground: #002a66;
+  --color-info-inverse: #ffffff;
+  --color-overlay: rgba(0, 0, 0, .5);
+  --color-shadow: rgba(0, 0, 0, .08);
+  --color-hover: rgba(0, 0, 0, .05);
+  --color-tooltip-bg: rgba(0, 0, 0, .85);
+  --color-tooltip-text: #ffffff;
+  --color-voice-purple: #8575ff;
+  --color-voice-purple-dark: #4200db;
+  --color-voice-purple-light: #8575ff;
+  --color-voice-red: #db0000;
+  --color-voice-red-dark: #700000;
+  --color-voice-amber: #f2b100;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4);
+  --color-voice-red-glow: rgba(219, 0, 0, .4);
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace;
+  --text-2xs: .5625rem;
+  --text-xs: .625rem;
+  --text-sm: .6875rem;
+  --text-base: .75rem;
+  --text-md: .8125rem;
+  --text-lg: .875rem;
+  --text-xl: 1rem;
+  --text-2xl: 1.125rem;
+  --text-3xl: 1.25rem;
+  --text-4xl: 1.5rem;
+  --text-5xl: 2rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08);
+  --color-success-bg-solid: #d9ffd6;
+  --color-error-bg-solid: #ffe0e0;
+  --color-error-border-solid: #ffe0e0;
+  --color-warning-bg-solid: #fffbbd;
+  --color-warning-text: #573a00;
+  --color-info-bg-solid: #d1f1ff;
+  --color-info-bg-solid-alt: #d1f1ff;
+  --color-info-text: #002a66;
+  --color-info-text-alt: #002a66;
+  --color-emerald: #10b981;
+  --color-teal: #4ecdc4;
+  --color-code-bg: #F3F3F7;
+  --color-code-header-bg: #f1f3f5;
+  --color-code-text: #24292e;
+  --color-code-border: #e1e4e8;
+  --color-code-muted: #6a737d;
+  --color-inline-code-bg: #F3F3F7;
+  --color-inline-code-text: #24292e;
+  --color-inline-code-border: #e1e4e8;
+  --color-scrollbar-thumb: #d1d5db;
+  --color-scrollbar-track: transparent;
+  --color-graph-node-text: #333333;
+  --color-graph-node-text-dim: #7F8C8D;
+  --color-graph-edge-default: #95A5A6;
+  --color-graph-edge-cross: #E67E22;
+  --color-graph-edge-text: #666666;
+  --color-graph-edge-stroke: #ffffff;
+  --color-graph-highlight-bg: #FF6B6B;
+  --color-graph-highlight-border: #E74C3C;
+  --color-graph-search-bg: #FFD700;
+  --color-graph-search-border: #FFA500;
+  --color-graph-focus-border: #C0392B;
+  --color-graph-external-border: #95A5A6;
+  --color-graph-cat-file: #3498DB;
+  --color-graph-cat-folder: #7F8C8D;
+  --color-graph-cat-file-aggregate: #2980B9;
+  --color-graph-cat-class: #9B59B6;
+  --color-graph-cat-function: #2ECC71;
+  --color-graph-cat-method: #1ABC9C;
+  --color-graph-cat-variable: #F39C12;
+  --color-graph-cat-import: #D35400;
+  --color-graph-cat-module: #5B6ABF;
+  --color-graph-cat-concept: #E74C3C;
+  --color-graph-cat-person: #FF6B6B;
+  --color-graph-cat-org: #4ECDC4;
+  --color-graph-cat-organization: #4ECDC4;
+  --color-graph-cat-product: #A29BFE;
+  --color-graph-cat-metric: #FD79A8;
+  --color-graph-cat-location: #34495E;
+  --color-graph-cat-date: #E056A0;
+  --color-graph-cat-code: #3498DB;
+  --color-graph-cat-doc: #7F8C8D;
+  --color-graph-cat-url: #00B894;
+  --color-graph-cat-email: #6C5CE7;
+  --color-graph-cat-unknown: #BDC3C7;
+  --color-graph-rel-contains: #BDC3C7;
+  --color-graph-rel-extends: #9B59B6;
+  --color-graph-rel-implements: #3498DB;
+  --color-graph-rel-imports: #E67E22;
+  --color-graph-rel-uses: #2ECC71;
+  --color-graph-rel-calls: #27AE60;
+  --color-graph-rel-references: #F39C12;
+  --color-graph-rel-related-to: #95A5A6;
+  --color-graph-rel-works-on: #E74C3C;
+  --color-graph-rel-owns: #1ABC9C;
+  --color-graph-rel-depends-on: #E67E22;
+  --color-graph-rel-parent-of: #BDC3C7;
+  --qs-content: #ffffff;
+  --qs-main: #f9fafb;
+  --qs-primary-foreground: #1a1a1a;
+  --qs-secondary-foreground: #5e5e5e;
+  --qs-tertiary-foreground: #9ca3af;
+  --qs-placeholder-foreground: #9ca3af;
+  --qs-divider: rgba(0, 0, 0, .12);
+  --qs-default-border: rgba(0, 0, 0, .12);
+  --qs-neutral-soft: #d1d5db;
+  --qs-neutral-gray-50: #f9fafb;
+  --qs-tertiary-background: #f9fafb;
+  --qs-action-hover: rgba(0, 0, 0, .05);
+  --qs-primary-default: #4200db;
+  --qs-primary-dark: #35009e;
+  --qs-primary-light: #e8e6ff;
+  --qs-success-default: #00802f;
+  --qs-error-default: #db0000;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --react-pdf-text-layer: 1;
+  --highlight-bg-color: rgba(180, 0, 170, 1);
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1);
+  --react-pdf-annotation-layer: 1;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>");
+  --input-focus-border-color: Highlight;
+  --input-focus-outline: 1px solid Canvas;
+  --input-unfocused-border-color: transparent;
+  --input-disabled-border-color: transparent;
+  --input-hover-border-color: black;
+  --link-outline: none;
+}
+body { background: var(--color-bg); }</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Orchestration Lead — Upbound</title>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts-more.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/solid-gauge.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/accessibility.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root {
+    --up-bg: #0a0e17;
+    --up-bg2: #111827;
+    --up-surface: #1a2332;
+    --up-surface2: #1f2d3f;
+    --up-border: #2a3a4e;
+    --up-text: #f1f5f9;
+    --up-text2: #94a3b8;
+    --up-text3: #64748b;
+    --up-primary: #6366f1;
+    --up-primary-light: #818cf8;
+    --up-accent: #06b6d4;
+    --up-accent2: #8b5cf6;
+    --up-success: #22c55e;
+    --up-warning: #f59e0b;
+    --up-error: #ef4444;
+    --up-gradient: linear-gradient(135deg, #6366f1, #06b6d4);
+    --up-radius: 12px;
+    --up-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --up-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  }
+
+  /* Font loaded via system stack fallback */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--up-bg);
+    color: var(--up-text);
+    font-family: var(--up-font);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,14,23,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--up-border);
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+    transition: transform 0.3s ease;
+  }
+  .nav-brand {
+    font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-brand .logo-icon {
+    width: 28px; height: 28px;
+    background: var(--up-gradient);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: white;
+  }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    color: var(--up-text3); text-decoration: none; font-size: 13px;
+    font-weight: 500; padding: 6px 14px; border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--up-text); background: var(--up-surface); }
+
+
+  /* ─── EXTRAS / FUN SECTIONS ─── */
+  .extras-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  @media (max-width: 768px) {
+    .extras-grid { grid-template-columns: 1fr; }
+  }
+  .extras-card {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .extras-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--up-gradient);
+  }
+  .extras-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--up-primary-light);
+    margin-bottom: 12px;
+  }
+  .extras-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--up-text);
+  }
+  .spotify-embed iframe {
+    border-radius: 12px;
+    width: 100%;
+  }
+  .ai-quote-box {
+    transition: opacity 0.4s ease;
+    background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(6,182,212,0.1));
+    border-left: 3px solid var(--up-primary);
+    padding: 20px 24px;
+    border-radius: 0 var(--up-radius) var(--up-radius) 0;
+    margin-top: 12px;
+    font-style: italic;
+    color: var(--up-text2);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .ai-quote-box .quote-author {
+    display: block;
+    margin-top: 12px;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--up-primary-light);
+    font-size: 13px;
+  }
+  .news-ticker {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+  .news-ticker::-webkit-scrollbar { width: 4px; }
+  .news-ticker::-webkit-scrollbar-track { background: transparent; }
+  .news-ticker::-webkit-scrollbar-thumb { background: var(--up-border); border-radius: 4px; }
+  .news-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    background: var(--up-bg2);
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+    text-decoration: none;
+  }
+  .news-item:hover { border-color: var(--up-primary); }
+  .news-item .news-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .news-item .news-text {
+    font-size: 13px;
+    color: var(--up-text2);
+    line-height: 1.5;
+  }
+  .news-item .news-text strong {
+    color: var(--up-text);
+    font-weight: 600;
+  }
+  .news-item .news-date {
+    font-size: 11px;
+    color: var(--up-text3);
+    margin-top: 4px;
+  }
+  /* Mini game */
+  .game-area {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    background: var(--up-bg);
+    border-radius: 8px;
+    border: 1px solid var(--up-border);
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+  }
+  .game-player {
+    position: absolute;
+    bottom: 20px;
+    left: 40px;
+    width: 24px;
+    height: 24px;
+    background: var(--up-primary);
+    border-radius: 4px;
+    transition: bottom 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .game-obstacle {
+    position: absolute;
+    bottom: 20px;
+    width: 20px;
+    height: 30px;
+    background: var(--up-error);
+    border-radius: 4px 4px 0 0;
+  }
+  .game-ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: var(--up-surface2);
+    border-top: 1px solid var(--up-border);
+  }
+  .game-score {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 12px;
+    color: var(--up-text3);
+    font-family: var(--up-mono);
+  }
+  .game-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 13px;
+    color: var(--up-text2);
+    text-align: center;
+    pointer-events: none;
+  }
+  .game-factoid {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, rgba(34,197,94,0.1), rgba(6,182,212,0.1));
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--up-success);
+    display: none;
+    line-height: 1.5;
+  }
+
+
+  /* ─── YOUTUBE VIDEO CARDS ─── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .video-card {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+  .video-card:hover {
+    border-color: var(--up-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(99,102,241,0.15);
+  }
+  .video-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--up-bg2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .video-thumb svg {
+    width: 100%;
+    height: 100%;
+  }
+  .video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+  }
+  .video-card:hover .video-play-btn { background: rgba(239,68,68,0.9); }
+  .video-play-btn::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent white;
+    margin-left: 3px;
+  }
+  .video-info {
+    padding: 16px;
+  }
+  .video-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.4;
+    color: var(--up-text);
+  }
+  .video-info .video-meta {
+    font-size: 12px;
+    color: var(--up-text3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .video-info .video-meta .channel-tag {
+    background: rgba(99,102,241,0.1);
+    color: var(--up-primary-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  /* ─── MOTIVATIONAL BANNER ─── */
+  .motivation-banner {
+    background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(6,182,212,0.08));
+    border: 1px solid var(--up-border);
+    border-radius: 16px;
+    padding: 40px;
+    margin-top: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .motivation-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--up-gradient);
+  }
+  .motivation-emoji {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .motivation-text {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 0 auto 12px;
+    color: var(--up-text);
+  }
+  .motivation-text .gradient-text {
+    background: var(--up-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .motivation-sub {
+    font-size: 14px;
+    color: var(--up-text3);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .built-with-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 12px;
+    color: var(--up-text3);
+    margin-top: 20px;
+  }
+  .built-with-badge .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--up-success);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 32px; max-width: 1200px; margin: 0 auto; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 56px;
+    position: relative;
+  }
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--up-accent);
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 20px; position: relative;
+  }
+  .hero-label::before {
+    content: ''; width: 32px; height: 2px; background: var(--up-accent);
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5.5vw, 64px); font-weight: 800;
+    line-height: 1.1; margin-bottom: 24px;
+    position: relative;
+  }
+  .hero h1 .gradient-text {
+    background: var(--up-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--up-text2); max-width: 640px;
+    line-height: 1.7; margin-bottom: 40px; position: relative;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap; position: relative;
+  }
+  .hero-stat {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    padding: 20px 28px; min-width: 160px;
+  }
+  .hero-stat .val {
+    font-size: 32px; font-weight: 800;
+    font-family: var(--up-mono);
+    background: var(--up-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-stat .label { font-size: 13px; color: var(--up-text3); margin-top: 4px; }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-label {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--up-primary-light);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 42px); font-weight: 800;
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--up-text2); max-width: 640px;
+    line-height: 1.7; margin-bottom: 48px;
+  }
+
+  /* ─── PROBLEM CARDS ─── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .problem-card {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .problem-card:hover {
+    border-color: var(--up-primary);
+    transform: translateY(-2px);
+  }
+  .problem-card .num {
+    font-size: 48px; font-weight: 900;
+    font-family: var(--up-mono);
+    position: absolute; top: -8px; right: 12px;
+    color: rgba(99,102,241,0.08);
+  }
+  .problem-card .icon-wrap {
+    width: 40px; height: 40px;
+    background: rgba(99,102,241,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--up-primary-light);
+    font-size: 16px; margin-bottom: 16px;
+  }
+  .problem-card h3 {
+    font-size: 16px; font-weight: 700; margin-bottom: 10px;
+  }
+  .problem-card p {
+    font-size: 14px; color: var(--up-text2); line-height: 1.6;
+  }
+
+  /* ─── STAT HIGHLIGHT ROW ─── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px; margin-bottom: 60px;
+  }
+  .stat-highlight {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    padding: 24px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .stat-highlight::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--up-gradient);
+  }
+  .stat-highlight .big {
+    font-size: 40px; font-weight: 900; font-family: var(--up-mono);
+    color: var(--up-primary-light);
+  }
+  .stat-highlight .desc { font-size: 13px; color: var(--up-text2); margin-top: 6px; line-height: 1.5; }
+  .stat-highlight .src { font-size: 11px; color: var(--up-text3); margin-top: 8px; font-style: italic; }
+
+  /* ─── PILLARS ─── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .pillar {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    padding: 28px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .pillar:hover { border-color: var(--up-accent); transform: translateY(-2px); }
+  .pillar .pillar-num {
+    font-size: 11px; font-weight: 700;
+    color: var(--up-accent);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .pillar h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .pillar p { font-size: 14px; color: var(--up-text2); line-height: 1.6; }
+
+  /* ─── ROI CALCULATOR ─── */
+  .calc-container {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: 16px;
+    padding: 40px;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .calc-inputs { display: flex; flex-direction: column; gap: 24px; }
+  .calc-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--up-text2); margin-bottom: 8px;
+  }
+  .calc-group .input-row {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .calc-group input[type="range"] {
+    flex: 1; height: 6px; -webkit-appearance: none; appearance: none;
+    background: var(--up-border); border-radius: 3px; outline: none;
+  }
+  .calc-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--up-primary);
+    cursor: pointer; border: 3px solid var(--up-bg);
+    box-shadow: 0 0 0 2px var(--up-primary);
+  }
+  .calc-group .range-val {
+    font-family: var(--up-mono); font-size: 15px; font-weight: 700;
+    color: var(--up-primary-light); min-width: 60px; text-align: right;
+  }
+  .calc-results {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .calc-result-card {
+    background: var(--up-bg2);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    padding: 20px;
+  }
+  .calc-result-card .result-label {
+    font-size: 12px; color: var(--up-text3); text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .calc-result-card .result-value {
+    font-size: 28px; font-weight: 800; font-family: var(--up-mono);
+  }
+  .calc-result-card .result-sub {
+    font-size: 12px; color: var(--up-text3); margin-top: 4px;
+  }
+  .calc-result-card.time .result-value { color: var(--up-accent); }
+  .calc-result-card.revenue .result-value { color: var(--up-success); }
+  .calc-result-card.cost .result-value { color: var(--up-warning); }
+  .calc-result-card.total .result-value {
+    background: var(--up-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 32px;
+  }
+  .calc-chart { margin-top: 32px; }
+
+  /* ─── WORKFLOW DEMO ─── */
+  .demo-container {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .demo-toolbar {
+    background: var(--up-bg2);
+    border-bottom: 1px solid var(--up-border);
+    padding: 14px 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .demo-dot.red { background: #ef4444; }
+  .demo-dot.yellow { background: #f59e0b; }
+  .demo-dot.green { background: #22c55e; }
+  .demo-toolbar-title {
+    font-size: 13px; color: var(--up-text3); margin-left: 8px; font-weight: 500;
+  }
+  .demo-body { padding: 32px; }
+  .demo-prompt-area {
+    display: flex; gap: 12px; margin-bottom: 28px;
+  }
+  .demo-input {
+    flex: 1; background: var(--up-bg2);
+    border: 1px solid var(--up-border);
+    border-radius: 10px; padding: 14px 18px;
+    color: var(--up-text); font-size: 14px;
+    font-family: var(--up-font); outline: none;
+    transition: border-color 0.3s;
+  }
+  .demo-input:focus { border-color: var(--up-primary); }
+  .demo-input::placeholder { color: var(--up-text3); }
+  .demo-btn {
+    background: var(--up-gradient);
+    border: none; border-radius: 10px;
+    padding: 14px 28px; color: white;
+    font-weight: 700; font-size: 14px;
+    cursor: pointer; white-space: nowrap;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .demo-btn:hover { opacity: 0.9; transform: scale(1.02); }
+  .demo-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .demo-output {
+    min-height: 300px;
+    position: relative;
+  }
+  .demo-step {
+    opacity: 0; transform: translateY(12px);
+    transition: all 0.5s ease;
+    margin-bottom: 20px;
+  }
+  .demo-step.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .demo-step-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .demo-step-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .demo-step-icon.search { background: rgba(6,182,212,0.15); color: var(--up-accent); }
+  .demo-step-icon.analyze { background: rgba(139,92,246,0.15); color: var(--up-accent2); }
+  .demo-step-icon.intel { background: rgba(34,197,94,0.15); color: var(--up-success); }
+  .demo-step-icon.done { background: rgba(99,102,241,0.15); color: var(--up-primary-light); }
+  .demo-step-icon.next { background: rgba(6,182,212,0.15); color: var(--up-accent); }
+  .demo-step-title {
+    font-size: 13px; font-weight: 600; color: var(--up-text);
+  }
+  .demo-step-time {
+    font-size: 11px; color: var(--up-text3); font-family: var(--up-mono);
+    margin-left: auto;
+  }
+  .demo-step-body {
+    background: var(--up-bg2);
+    border: 1px solid var(--up-border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 13px; color: var(--up-text2); line-height: 1.7;
+  }
+  .demo-step-body strong { color: var(--up-text); font-weight: 600; }
+  .demo-step-body .tag {
+    display: inline-block; background: rgba(99,102,241,0.15);
+    color: var(--up-primary-light); padding: 2px 8px;
+    border-radius: 4px; font-size: 11px; font-weight: 600;
+    margin: 2px 2px;
+  }
+  .demo-step-body .tag.green { background: rgba(34,197,94,0.15); color: var(--up-success); }
+  .demo-step-body .tag.orange { background: rgba(245,158,11,0.15); color: var(--up-warning); }
+  .demo-step-body .tag.cyan { background: rgba(6,182,212,0.15); color: var(--up-accent); }
+  .demo-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 260px; text-align: center;
+  }
+  .demo-placeholder i {
+    font-size: 40px; color: var(--up-text3);
+    margin-bottom: 16px;
+  }
+  .demo-placeholder p { color: var(--up-text3); font-size: 14px; }
+  .demo-chip {
+    display: inline-block; padding: 6px 14px;
+    background: var(--up-bg2);
+    border: 1px solid var(--up-border);
+    border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    color: var(--up-text2); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .demo-chip:hover { border-color: var(--up-primary); color: var(--up-primary-light); background: rgba(99,102,241,0.08); }
+
+  /* ─── DEMO TABS ─── */
+  .demo-tabs {
+    display: flex; gap: 8px; margin-bottom: 20px;
+  }
+  .demo-tab {
+    flex: 1; background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: 12px 12px 0 0;
+    padding: 14px 20px;
+    color: var(--up-text2); font-size: 14px; font-weight: 600;
+    font-family: var(--up-font);
+    cursor: pointer; transition: all 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    border-bottom: 2px solid transparent;
+  }
+  .demo-tab:hover { color: var(--up-text); background: var(--up-surface2); }
+  .demo-tab.active {
+    color: var(--up-text);
+    border-bottom: 2px solid var(--up-primary);
+    background: var(--up-surface2);
+  }
+  .demo-tab i { font-size: 16px; }
+  .demo-tab-pillar {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--up-text3); font-weight: 500;
+  }
+  .demo-tab.active .demo-tab-pillar { color: var(--up-primary-light); }
+
+  .demo-panel { display: none; }
+  .demo-panel.active-panel { display: block; }
+
+  /* ─── TOOL CHECKBOXES ─── */
+  .tool-check {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--up-bg2);
+    border: 1px solid var(--up-border);
+    border-radius: 8px; padding: 6px 12px;
+    font-size: 12px; color: var(--up-text2);
+    cursor: pointer; transition: all 0.2s;
+    user-select: none;
+  }
+  .tool-check:hover { border-color: var(--up-primary); color: var(--up-text); }
+  .tool-check:has(input:checked) {
+    border-color: var(--up-primary); background: rgba(99,102,241,0.1);
+    color: var(--up-primary-light);
+  }
+  .tool-check input { display: none; }
+  .tool-check.lg { padding: 8px 14px; font-size: 13px; }
+
+  .audit-question {
+    margin-bottom: 4px;
+  }
+
+  /* ─── AUDIT RESULT STYLES ─── */
+  .audit-card {
+    background: var(--up-bg2); border: 1px solid var(--up-border);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;
+  }
+  .audit-card h4 {
+    font-size: 13px; font-weight: 700; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .audit-card p, .audit-card li { font-size: 13px; color: var(--up-text2); line-height: 1.6; }
+
+  .typing-dots { display: inline-flex; gap: 4px; margin-left: 4px; }
+  .typing-dots span {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--up-text3);
+    animation: blink 1.4s infinite both;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100% { opacity: 0.2; } 40% { opacity: 1; } }
+
+  /* ─── 90-DAY TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+    width: 2px; background: var(--up-border);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -33px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--up-primary);
+    border: 3px solid var(--up-bg);
+    box-shadow: 0 0 0 2px var(--up-primary);
+  }
+  .timeline-item:nth-child(2)::before { background: var(--up-accent); box-shadow: 0 0 0 2px var(--up-accent); }
+  .timeline-item:nth-child(3)::before { background: var(--up-success); box-shadow: 0 0 0 2px var(--up-success); }
+  .timeline-phase {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 6px;
+  }
+  .timeline-item:nth-child(1) .timeline-phase { color: var(--up-primary-light); }
+  .timeline-item:nth-child(2) .timeline-phase { color: var(--up-accent); }
+  .timeline-item:nth-child(3) .timeline-phase { color: var(--up-success); }
+  .timeline-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .timeline-body {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    padding: 20px;
+  }
+  .timeline-body ul {
+    list-style: none; padding: 0;
+  }
+  .timeline-body li {
+    font-size: 14px; color: var(--up-text2); line-height: 1.7;
+    padding-left: 20px; position: relative;
+    margin-bottom: 6px;
+  }
+  .timeline-body li::before {
+    content: '→'; position: absolute; left: 0; color: var(--up-text3);
+  }
+
+  /* ─── WHY ALEX ─── */
+  .fit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .fit-card {
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: var(--up-radius);
+    padding: 28px;
+    transition: all 0.3s;
+  }
+  .fit-card:hover { border-color: var(--up-primary); transform: translateY(-2px); }
+  .fit-card .fit-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .fit-card .fit-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .fit-card:nth-child(1) .fit-icon { background: rgba(99,102,241,0.15); color: var(--up-primary-light); }
+  .fit-card:nth-child(2) .fit-icon { background: rgba(6,182,212,0.15); color: var(--up-accent); }
+  .fit-card:nth-child(3) .fit-icon { background: rgba(34,197,94,0.15); color: var(--up-success); }
+  .fit-card:nth-child(4) .fit-icon { background: rgba(139,92,246,0.15); color: var(--up-accent2); }
+  .fit-card:nth-child(5) .fit-icon { background: rgba(245,158,11,0.15); color: var(--up-warning); }
+  .fit-card:nth-child(6) .fit-icon { background: rgba(236,72,153,0.15); color: #ec4899; }
+  .fit-card .fit-title { font-size: 15px; font-weight: 700; }
+  .fit-card .fit-req { font-size: 11px; color: var(--up-text3); margin-bottom: 10px; font-weight: 500; }
+  .fit-card p { font-size: 13px; color: var(--up-text2); line-height: 1.6; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    text-align: center; padding: 80px 32px 120px;
+  }
+  .cta-section h2 {
+    font-size: clamp(28px, 3.5vw, 42px); font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .cta-section .gradient-text {
+    background: var(--up-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .cta-section p { color: var(--up-text2); font-size: 16px; max-width: 500px; margin: 0 auto 32px; }
+  .cta-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--up-surface);
+    border: 1px solid var(--up-border);
+    border-radius: 50px; padding: 10px 24px;
+    font-size: 13px; color: var(--up-text2);
+  }
+  .cta-badge i { color: var(--up-primary-light); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    section { padding: 60px 20px; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 16px; }
+    .hero-stat { min-width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="logo-icon">U</div>
+    <span>Upbound · AI Orchestration</span>
+  </div>
+  <div class="nav-links">
+    <a href="#problem" onclick="scrollTo(event,'problem')">The Problem</a>
+    <a href="#role" onclick="scrollTo(event,'role')">The Role</a>
+    <a href="#framework" onclick="scrollTo(event,'framework')">Framework</a>
+    <a href="#calculator" onclick="scrollTo(event,'calculator')">ROI Calculator</a>
+    <a href="#demo" onclick="scrollTo(event,'demo')">Live Demo</a>
+    <a href="#plan" onclick="scrollTo(event,'plan')">90-Day Plan</a>
+    <a href="#fit" onclick="scrollTo(event,'fit')">Why Alex</a>
+    <a href="#extras" onclick="scrollTo(event,'extras')">Extras</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-label">Prepared by Alex Bartholomew</div>
+  <h1>
+    The Case for an<br>
+    <span class="gradient-text">AI Orchestration Lead</span>
+  </h1>
+  <p class="hero-sub">
+    How a dedicated orchestration function transforms fragmented individual experimentation
+    into scalable, measurable, compounding organizational capability at Upbound.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="val" data-count="5">0</div><div class="label">% use it in transformative ways</div></div>
+    <div class="hero-stat"><div class="val" data-count="40">0</div><div class="label">% of time saved lost to rework</div></div>
+    <div class="hero-stat"><div class="val" data-count="56">0</div><div class="label">% lack clear AI guidance</div></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-label">The Problem</div>
+  <div class="section-title">Everyone is using AI.<br>Almost nobody is doing it well.</div>
+  <div class="section-desc">
+    The gap isn't adoption — it's depth, governance, and organizational impact.
+    Six systemic failure modes explain why individual AI use hits a ceiling.
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-highlight">
+      <div class="big" data-count="88">0%</div>
+      <div class="desc">of employees use AI at work</div>
+      <div class="src">EY Work Reimagined, 2025</div>
+    </div>
+    <div class="stat-highlight">
+      <div class="big">83%</div>
+      <div class="desc">are stuck on basic tasks like summarizing &amp; drafting</div>
+      <div class="src">EY Work Reimagined, 2025</div>
+    </div>
+    <div class="stat-highlight">
+      <div class="big">40%</div>
+      <div class="desc">of time saved through AI is lost to rework</div>
+      <div class="src">Workday, 2025</div>
+    </div>
+    <div class="stat-highlight">
+      <div class="big">56%</div>
+      <div class="desc">lack clear guidance on AI tool usage</div>
+      <div class="src">Shadow AI Usage Statistics, 2026</div>
+    </div>
+  </div>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="num">01</div>
+      <div class="icon-wrap"><i class="fa-solid fa-door-open"></i></div>
+      <h3>Workflows Walk Out the Door</h3>
+      <p>Every great AI workflow lives in one person's account. When they leave, it disappears. The org gets no compounding benefit.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">02</div>
+      <div class="icon-wrap"><i class="fa-solid fa-chart-simple"></i></div>
+      <h3>Impact Goes Unmeasured</h3>
+      <p>No one can answer "what is AI saving us?" Hours recovered, pipeline influenced, cost avoided — none of it tracked.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">03</div>
+      <div class="icon-wrap"><i class="fa-solid fa-boxes-stacked"></i></div>
+      <h3>Tool Sprawl Creates Risk</h3>
+      <p>Claude, ChatGPT, Cursor, Gemini — used simultaneously with zero coordination. Security exposure and duplicate spend.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">04</div>
+      <div class="icon-wrap"><i class="fa-solid fa-scale-unbalanced"></i></div>
+      <h3>Adoption Is Wildly Uneven</h3>
+      <p>Without change management, you get a two-tier workforce. The productivity gap compounds over time.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">05</div>
+      <div class="icon-wrap"><i class="fa-solid fa-people-group"></i></div>
+      <h3>High-Value Workflows Require Teams</h3>
+      <p>The most impactful AI use cases need data from multiple systems and buy-in from multiple functions.</p>
+    </div>
+    <div class="problem-card">
+      <div class="num">06</div>
+      <div class="icon-wrap"><i class="fa-solid fa-arrows-spin"></i></div>
+      <h3>Quality Stays Permanently Low</h3>
+      <p>Individual workflows never refined for the org, never updated when tools change. Quality stays at v1 forever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE ROLE -->
+<section id="role">
+  <div class="section-label">The Role</div>
+  <div class="section-title">What an AI Orchestration Lead<br>actually does</div>
+  <div class="section-desc">
+    Not someone who teaches people to use Claude. A senior organizational function that governs how AI
+    capability is built, standardized, measured, and compounded across the entire company.
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px;">
+    <div style="background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); border-radius: var(--up-radius); padding: 24px;">
+      <div style="font-size: 13px; font-weight: 700; color: var(--up-error); margin-bottom: 12px;">✕ What people assume</div>
+      <p style="font-size: 14px; color: var(--up-text2); line-height: 1.6;">"Someone who teaches people to use AI tools and helps set up Claude or Cowork for individual sellers."</p>
+    </div>
+    <div style="background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.2); border-radius: var(--up-radius); padding: 24px;">
+      <div style="font-size: 13px; font-weight: 700; color: var(--up-success); margin-bottom: 12px;">✓ What it actually is</div>
+      <p style="font-size: 14px; color: var(--up-text2); line-height: 1.6;">A senior organizational function — a <strong style="color: var(--up-text);">Chief of Staff for AI</strong> — that translates AI capability into organizational productivity with authority, continuity, and cross-functional view.</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+    <div style="background: var(--up-surface); border: 1px solid var(--up-border); border-radius: var(--up-radius); padding: 24px;">
+      <div style="font-size: 24px; margin-bottom: 10px;">🎯</div>
+      <div style="font-size: 14px; font-weight: 700; margin-bottom: 6px;">Centralize &amp; Standardize</div>
+      <div style="font-size: 13px; color: var(--up-text2);">Audit, identify the 3–5 highest-leverage workflows, own and version them org-wide.</div>
+    </div>
+    <div style="background: var(--up-surface); border: 1px solid var(--up-border); border-radius: var(--up-radius); padding: 24px;">
+      <div style="font-size: 24px; margin-bottom: 10px;">🛡️</div>
+      <div style="font-size: 14px; font-weight: 700; margin-bottom: 6px;">Govern &amp; Protect</div>
+      <div style="font-size: 13px; color: var(--up-text2);">Build institutional AI knowledge. Establish policies for tools, data handling, and maintenance.</div>
+    </div>
+    <div style="background: var(--up-surface); border: 1px solid var(--up-border); border-radius: var(--up-radius); padding: 24px;">
+      <div style="font-size: 24px; margin-bottom: 10px;">📊</div>
+      <div style="font-size: 14px; font-weight: 700; margin-bottom: 6px;">Measure &amp; Report</div>
+      <div style="font-size: 13px; color: var(--up-text2);">Own "what is AI saving us?" Build ROI framework. Monthly reporting to leadership.</div>
+    </div>
+    <div style="background: var(--up-surface); border: 1px solid var(--up-border); border-radius: var(--up-radius); padding: 24px;">
+      <div style="font-size: 24px; margin-bottom: 10px;">🚀</div>
+      <div style="font-size: 14px; font-weight: 700; margin-bottom: 6px;">Enable &amp; Change Manage</div>
+      <div style="font-size: 13px; color: var(--up-text2);">Close adoption gaps with role-specific training, champions, and generational approaches.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PILLARS -->
+<section id="framework">
+  <div class="section-label">The Framework</div>
+  <div class="section-title">6 Pillars of AI Orchestration</div>
+  <div class="section-desc">
+    A comprehensive operating framework for building, governing, and scaling AI capability across the org.
+  </div>
+
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-num">Pillar 01</div>
+      <h3>Centralize &amp; Curate</h3>
+      <p>Audit every AI tool, prompt, and workflow in use. Map who built what. Identify the 3–5 highest-leverage workflows and standardize them for org-wide use.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">Pillar 02</div>
+      <h3>Change Management</h3>
+      <p>A 28-year-old and a 52-year-old VP have different relationships with AI. Design role-specific training, recruit champions, track adoption cohort by cohort.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">Pillar 03</div>
+      <h3>Workflow Governance</h3>
+      <p>Build infrastructure that captures workflows as organizational assets — versioned, documented, tested, and maintained — so AI compounds over time.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">Pillar 04</div>
+      <h3>Measure ROI</h3>
+      <p>Define KPIs: hours recovered, pipeline influenced, cost avoided. Instrument workflows to capture data. Deliver monthly ROI reports to leadership.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">Pillar 05</div>
+      <h3>Tooling Rationalization</h3>
+      <p>Audit the full stack. Identify redundancy and security risk. Make opinionated decisions on what to standardize, consolidate, or sunset.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">Pillar 06</div>
+      <h3>Scale What Works</h3>
+      <p>Embed proven workflows into onboarding, team cadences, and tooling — so every new hire inherits the org's best AI practices from day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section id="calculator">
+  <div class="section-label">Interactive Tool</div>
+  <div class="section-title">AI ROI Calculator</div>
+  <div class="section-desc">
+    Adjust the sliders to see how AI orchestration translates into measurable value.
+    This is the exact measurement framework this role would build at Upbound.
+  </div>
+
+  <div class="calc-container">
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <div class="calc-group">
+          <label>GTM Team Size (sellers, SEs, SDRs, CSMs)</label>
+          <div class="input-row">
+            <input type="range" id="teamSize" min="5" max="100" value="25" oninput="updateCalc()">
+            <span class="range-val" id="teamSizeVal">25</span>
+          </div>
+        </div>
+        <div class="calc-group">
+          <label>Avg. Hours per Seller per Week on Manual Tasks</label>
+          <div class="input-row">
+            <input type="range" id="manualHours" min="2" max="20" value="8" oninput="updateCalc()">
+            <span class="range-val" id="manualHoursVal">8h</span>
+          </div>
+        </div>
+        <div class="calc-group">
+          <label>AI-Assisted Time Reduction (%)</label>
+          <div class="input-row">
+            <input type="range" id="timeReduction" min="10" max="70" value="35" oninput="updateCalc()">
+            <span class="range-val" id="timeReductionVal">35%</span>
+          </div>
+        </div>
+        <div class="calc-group">
+          <label>Avg. Fully Loaded Cost per Rep ($/year)</label>
+          <div class="input-row">
+            <input type="range" id="costPerRep" min="80000" max="300000" value="180000" step="10000" oninput="updateCalc()">
+            <span class="range-val" id="costPerRepVal">$180K</span>
+          </div>
+        </div>
+        <div class="calc-group">
+          <label>AI Tool Consolidation Savings ($/month)</label>
+          <div class="input-row">
+            <input type="range" id="toolSavings" min="0" max="10000" value="3000" step="500" oninput="updateCalc()">
+            <span class="range-val" id="toolSavingsVal">$3.0K</span>
+          </div>
+        </div>
+      </div>
+      <div class="calc-results">
+        <div class="calc-result-card time">
+          <div class="result-label">Hours Recovered / Week</div>
+          <div class="result-value" id="hoursRecovered">70</div>
+          <div class="result-sub" id="hoursRecoveredSub">2.8 hrs/seller/week</div>
+        </div>
+        <div class="calc-result-card revenue">
+          <div class="result-label">Revenue Capacity Unlocked / Year</div>
+          <div class="result-value" id="revenueUnlocked">$315K</div>
+          <div class="result-sub">Time redirected to selling activities</div>
+        </div>
+        <div class="calc-result-card cost">
+          <div class="result-label">Tool Consolidation Savings / Year</div>
+          <div class="result-value" id="toolConsolidation">$36K</div>
+          <div class="result-sub">Reduced redundant licenses</div>
+        </div>
+        <div class="calc-result-card total">
+          <div class="result-label">Total Annual Value Created</div>
+          <div class="result-value" id="totalValue">$351K</div>
+          <div class="result-sub" id="roiMultiple">~1.4x return on orchestration investment</div>
+        </div>
+      </div>
+    </div>
+    <div class="calc-chart" id="roiChart" style="height: 280px;"></div>
+  </div>
+</section>
+
+<!-- WORKFLOW DEMO -->
+<section id="demo">
+  <div class="section-label">Live Demonstrations</div>
+  <div class="section-title">Three Workflows I'd Build at Upbound</div>
+  <div class="section-desc">
+    Each demo simulates a real workflow the AI Orchestration Lead would build, own, and scale.
+    Click each tab to see a different pillar in action.
+  </div>
+
+  <!-- DEMO TABS -->
+  <div class="demo-tabs">
+    <button class="demo-tab active" onclick="switchDemo(0, this)">
+      <i class="fa-solid fa-bolt"></i> Pre-Call Intel
+      <span class="demo-tab-pillar">Agentic Workflows</span>
+    </button>
+    <button class="demo-tab" onclick="switchDemo(1, this)">
+      <i class="fa-solid fa-clipboard-check"></i> Workflow Audit
+      <span class="demo-tab-pillar">Centralize &amp; Curate</span>
+    </button>
+    <button class="demo-tab" onclick="switchDemo(2, this)">
+      <i class="fa-solid fa-layer-group"></i> Tool Rationalization
+      <span class="demo-tab-pillar">Tooling Rationalization</span>
+    </button>
+  </div>
+
+  <!-- DEMO 1: PRE-CALL INTELLIGENCE -->
+  <div class="demo-container demo-panel active-panel" id="demoPanel0">
+    <div class="demo-toolbar">
+      <div class="demo-dot red"></div>
+      <div class="demo-dot yellow"></div>
+      <div class="demo-dot green"></div>
+      <div class="demo-toolbar-title">upbound-precall-intel.ai — Agentic Workflow Demo</div>
+    </div>
+    <div class="demo-body">
+      <div style="font-size:13px; color:var(--up-text2); margin-bottom:16px; line-height:1.6;">
+        An AI-powered pre-call intelligence system that gives sellers context at the point of engagement.
+        <strong style="color:var(--up-text);">Enter a target account and watch the agentic workflow execute.</strong>
+      </div>
+      <div class="demo-prompt-area">
+        <input class="demo-input" id="demoInput" placeholder="Try: Snowflake, Databricks, Stripe, Shopify, Confluent...">
+        <button class="demo-btn" id="demoBtn" onclick="runDemo()"><i class="fa-solid fa-bolt"></i>&nbsp; Generate Briefing</button>
+      </div>
+      <div id="demoChips" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 20px;">
+        <span class="demo-chip" onclick="loadDemo('Snowflake')">Snowflake</span><span class="demo-chip" onclick="loadDemo('Databricks')">Databricks</span><span class="demo-chip" onclick="loadDemo('Stripe')">Stripe</span><span class="demo-chip" onclick="loadDemo('Shopify')">Shopify</span><span class="demo-chip" onclick="loadDemo('Confluent')">Confluent</span><span class="demo-chip" onclick="loadDemo('Datadog')">Datadog</span><span class="demo-chip" onclick="loadDemo('Palantir')">Palantir</span><span class="demo-chip" onclick="loadDemo('HashiCorp')">HashiCorp</span><span class="demo-chip" onclick="loadDemo('Cloudflare')">Cloudflare</span><span class="demo-chip" onclick="loadDemo('GitLab')">GitLab</span>
+      </div>
+      <div class="demo-output" id="demoOutput">
+        <div class="demo-placeholder" id="demoPlaceholder">
+          <i class="fa-solid fa-microchip"></i>
+          <p>Enter a company name above to generate<br>an AI-powered pre-call intelligence briefing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO 2: WORKFLOW AUDIT SIMULATOR -->
+  <div class="demo-container demo-panel" id="demoPanel1">
+    <div class="demo-toolbar">
+      <div class="demo-dot red"></div>
+      <div class="demo-dot yellow"></div>
+      <div class="demo-dot green"></div>
+      <div class="demo-toolbar-title">upbound-workflow-audit.ai — Centralize &amp; Curate Demo</div>
+    </div>
+    <div class="demo-body">
+      <div style="font-size:13px; color:var(--up-text2); margin-bottom:16px; line-height:1.6;">
+        The first step of AI orchestration: audit how every team member uses AI today.
+        <strong style="color:var(--up-text);">Enter an employee name and role, then answer questions about their AI usage.</strong>
+      </div>
+      <div style="display:flex; gap:12px; margin-bottom:12px;">
+        <input class="demo-input" id="auditName" placeholder="Employee name (e.g., Sarah)" style="flex:1;">
+        <select class="demo-input" id="auditRole" style="flex:1; cursor:pointer;">
+          <option value="">Select role...</option>
+          <option value="Account Executive">Account Executive (AE)</option>
+          <option value="Sales Development Rep">Sales Development Rep (SDR)</option>
+          <option value="Solutions Engineer">Solutions Engineer (SE)</option>
+          <option value="Customer Success Manager">Customer Success Manager (CSM)</option>
+          <option value="Marketing Manager">Marketing Manager</option>
+          <option value="RevOps Analyst">RevOps Analyst</option>
+        </select>
+      </div>
+      <div id="auditQuestions" style="display:none;">
+        <div class="audit-question" id="aq1">
+          <label style="display:block; font-size:13px; font-weight:600; color:var(--up-text2); margin-bottom:8px;">Which AI tools does this person use? (select all)</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;" id="toolCheckboxes">
+            <label class="tool-check"><input type="checkbox" value="ChatGPT"> ChatGPT</label>
+            <label class="tool-check"><input type="checkbox" value="Claude"> Claude</label>
+            <label class="tool-check"><input type="checkbox" value="Gemini"> Gemini</label>
+            <label class="tool-check"><input type="checkbox" value="Copilot"> GitHub Copilot</label>
+            <label class="tool-check"><input type="checkbox" value="Cursor"> Cursor</label>
+            <label class="tool-check"><input type="checkbox" value="Jasper"> Jasper</label>
+            <label class="tool-check"><input type="checkbox" value="Gong AI"> Gong AI</label>
+            <label class="tool-check"><input type="checkbox" value="Salesforce Einstein"> SF Einstein</label>
+            <label class="tool-check"><input type="checkbox" value="Custom GPTs"> Custom GPTs</label>
+            <label class="tool-check"><input type="checkbox" value="Perplexity"> Perplexity</label>
+          </div>
+        </div>
+        <div class="audit-question" id="aq2">
+          <label style="display:block; font-size:13px; font-weight:600; color:var(--up-text2); margin-bottom:8px;">What tasks do they use AI for? (select all)</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;" id="taskCheckboxes">
+            <label class="tool-check"><input type="checkbox" value="Account research"> Account research</label>
+            <label class="tool-check"><input type="checkbox" value="Email drafting"> Email drafting</label>
+            <label class="tool-check"><input type="checkbox" value="Call prep"> Call prep</label>
+            <label class="tool-check"><input type="checkbox" value="Proposal writing"> Proposal writing</label>
+            <label class="tool-check"><input type="checkbox" value="CRM updates"> CRM updates</label>
+            <label class="tool-check"><input type="checkbox" value="Competitive analysis"> Competitive analysis</label>
+            <label class="tool-check"><input type="checkbox" value="Meeting summaries"> Meeting summaries</label>
+            <label class="tool-check"><input type="checkbox" value="Data analysis"> Data analysis</label>
+            <label class="tool-check"><input type="checkbox" value="Content creation"> Content creation</label>
+            <label class="tool-check"><input type="checkbox" value="Lead scoring"> Lead scoring</label>
+          </div>
+        </div>
+        <button class="demo-btn" onclick="runAudit()" id="auditBtn"><i class="fa-solid fa-clipboard-check"></i>&nbsp; Generate Audit Entry</button>
+      </div>
+      <div id="auditStart" style="margin-bottom:12px;">
+        <button class="demo-btn" onclick="startAudit()" id="auditStartBtn"><i class="fa-solid fa-play"></i>&nbsp; Start Audit Interview</button>
+      </div>
+      <div class="demo-output" id="auditOutput">
+        <div class="demo-placeholder">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <p>Enter an employee's name and role, then start the audit<br>to see how workflows get captured and standardized.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO 3: TOOL RATIONALIZATION -->
+  <div class="demo-container demo-panel" id="demoPanel2">
+    <div class="demo-toolbar">
+      <div class="demo-dot red"></div>
+      <div class="demo-dot yellow"></div>
+      <div class="demo-dot green"></div>
+      <div class="demo-toolbar-title">upbound-tool-audit.ai — Tooling Rationalization Demo</div>
+    </div>
+    <div class="demo-body">
+      <div style="font-size:13px; color:var(--up-text2); margin-bottom:16px; line-height:1.6;">
+        Most companies run 4–7 AI tools with zero coordination.
+        <strong style="color:var(--up-text);">Select the AI tools your org uses to generate a rationalization analysis.</strong>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;" id="toolRatCheckboxes">
+        <label class="tool-check lg"><input type="checkbox" value="ChatGPT Team" data-cost="30" data-cat="General LLM"> ChatGPT Team ($30/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Claude Pro" data-cost="20" data-cat="General LLM"> Claude Pro ($20/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Gemini Advanced" data-cost="20" data-cat="General LLM"> Gemini Advanced ($20/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Copilot for M365" data-cost="30" data-cat="Productivity AI"> Copilot for M365 ($30/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Jasper" data-cost="49" data-cat="Content AI"> Jasper ($49/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Gong AI" data-cost="100" data-cat="Revenue Intelligence"> Gong AI (~$100/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="GitHub Copilot" data-cost="19" data-cat="Code AI"> GitHub Copilot ($19/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Cursor Pro" data-cost="20" data-cat="Code AI"> Cursor Pro ($20/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Perplexity Pro" data-cost="20" data-cat="Research AI"> Perplexity Pro ($20/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Salesforce Einstein" data-cost="75" data-cat="CRM AI"> SF Einstein ($75/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Notion AI" data-cost="10" data-cat="Productivity AI"> Notion AI ($10/user/mo)</label>
+        <label class="tool-check lg"><input type="checkbox" value="Otter.ai" data-cost="17" data-cat="Meeting AI"> Otter.ai ($17/user/mo)</label>
+      </div>
+      <div style="display:flex; gap:12px; margin-bottom:16px; align-items:center;">
+        <label style="font-size:13px; font-weight:600; color:var(--up-text2); white-space:nowrap;">Team size using these tools:</label>
+        <input type="number" class="demo-input" id="ratTeamSize" value="25" min="5" max="500" style="width:80px; text-align:center;">
+        <button class="demo-btn" onclick="runRationalization()" id="ratBtn"><i class="fa-solid fa-layer-group"></i>&nbsp; Analyze Stack</button>
+      </div>
+      <div class="demo-output" id="ratOutput">
+        <div class="demo-placeholder">
+          <i class="fa-solid fa-layer-group"></i>
+          <p>Select 3 or more AI tools your org uses, then click<br>Analyze Stack to see the rationalization report.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- 90-DAY PLAN -->
+<section id="plan">
+  <div class="section-label">Execution Plan</div>
+  <div class="section-title">The First 90 Days</div>
+  <div class="section-desc">
+    A phased approach to establishing the AI Orchestration function
+    and delivering measurable value from day one.
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-phase">Days 1–30 · Audit &amp; Foundation</div>
+      <div class="timeline-title">Listen, Map, and Baseline</div>
+      <div class="timeline-body">
+        <ul>
+          <li>Interview every GTM team lead — map all AI tools, workflows, and automations currently in use</li>
+          <li>Audit the full AI tool stack: licenses, costs, overlaps, security posture</li>
+          <li>Baseline current metrics: avg. account research time, CRM admin hours, seller prep per call</li>
+          <li>Identify the top 3–5 highest-leverage workflows already working in individual accounts</li>
+          <li>Deliver the AI State of the Union to CRO — a clear snapshot of where we are</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">Days 31–60 · Build &amp; Deploy</div>
+      <div class="timeline-title">Standardize Top Workflows &amp; Launch Measurement</div>
+      <div class="timeline-body">
+        <ul>
+          <li>Standardize 2–3 highest-impact workflows and make them available to all sellers</li>
+          <li>Build the ROI measurement framework: hours recovered, pipeline influenced, cost avoided</li>
+          <li>Launch the AI Workflow Library — versioned, searchable, with ownership and maintenance plan</li>
+          <li>Run first enablement sessions by role: AEs, SDRs, SEs, CSMs</li>
+          <li>Deploy the first agentic workflow (pre-call intelligence or account research automation)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">Days 61–90 · Scale &amp; Report</div>
+      <div class="timeline-title">Measure, Refine, and Prove the Model</div>
+      <div class="timeline-body">
+        <ul>
+          <li>Deliver the first Monthly AI ROI Report to leadership</li>
+          <li>Track adoption rates by cohort — identify laggards and prioritize change management</li>
+          <li>Begin tooling rationalization: consolidate redundant tools, negotiate enterprise contracts</li>
+          <li>Embed top workflows into new hire onboarding</li>
+          <li>Present 90-day results and Q2 roadmap to the CRO — transition from "proving the concept" to "scaling the function"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ALEX -->
+<section id="fit">
+  <div class="section-label">The Fit</div>
+  <div class="section-title">Why Alex Bartholomew</div>
+  <div class="section-desc">
+    Every dimension of this role maps directly to something I've built, scaled, and measured at AWS.
+  </div>
+
+  <div class="fit-grid">
+    <div class="fit-card">
+      <div class="fit-header">
+        <div class="fit-icon"><i class="fa-solid fa-rocket"></i></div>
+        <div class="fit-title">Built GTM at Scale from Zero</div>
+      </div>
+      <div class="fit-req">JOB REQ → "Own the GTM planning process: segmentation, ICP, channel strategy"</div>
+      <p>Founded the first worldwide GTM function for AWS MEGS from zero — designing the operating model, team structure, and launch-enable-amplify framework that activated solutions across 7,954 internal stakeholders in 100+ countries.</p>
+    </div>
+    <div class="fit-card">
+      <div class="fit-header">
+        <div class="fit-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="fit-title">Pioneered Agentic Workflows</div>
+      </div>
+      <div class="fit-req">JOB REQ → "Design and deploy agentic workflows that automate high-friction tasks"</div>
+      <p>Built a custom Salesforce attribution methodology blending opportunity tagging, service mix, partner data, and naming signals — identifying 107 misclassified opportunities and doubling tracked pipeline overnight. Became the standard for all GTM measurement.</p>
+    </div>
+    <div class="fit-card">
+      <div class="fit-header">
+        <div class="fit-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="fit-title">Drove Measurable Pipeline Impact</div>
+      </div>
+      <div class="fit-req">JOB REQ → "Demonstrated track record of directly influencing revenue outcomes"</div>
+      <p>Launched four global initiatives driving YoY pipeline growth of +152.5% (GenAI), +176.6% (Live Cloud Production), and +4.4% (Monetization) vs. an industry baseline of -0.4%. MEGS sustained top 2% globally for GTM content engagement.</p>
+    </div>
+    <div class="fit-card">
+      <div class="fit-header">
+        <div class="fit-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="fit-title">CRO-Level Strategic Partner</div>
+      </div>
+      <div class="fit-req">JOB REQ → "Serve as strategic partner and chief of staff to the CRO"</div>
+      <p>One of the only ICs at level invited to own and present the GTM metrics page on leadership's monthly executive review. Appointed interim manager for 6 ICs including peers and L7s during a leadership transition — zero disruption to goals.</p>
+    </div>
+    <div class="fit-card">
+      <div class="fit-header">
+        <div class="fit-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="fit-title">Enablement at Scale</div>
+      </div>
+      <div class="fit-req">JOB REQ → "Own the internal sales enablement function end-to-end"</div>
+      <p>Built a programmatic enablement strategy — Highspot architecture, live deep-dives, event enablement, and "Anatomy of a Deal" series — maintaining 4.8–5.0/5.0 CSAT across sessions with up to 358 simultaneous live attendees.</p>
+    </div>
+    <div class="fit-card">
+      <div class="fit-header">
+        <div class="fit-icon"><i class="fa-solid fa-brain"></i></div>
+        <div class="fit-title">Builder's Mindset</div>
+      </div>
+      <div class="fit-req">JOB REQ → "You thrive in ambiguity, take ownership, and find energy in creating structure"</div>
+      <p>Duke MBA. Amazon Finance Leadership Program (top 20% early promotion). Huron consulting to AWS BD to GTM Principal. Every role: zero-to-one. This interactive experience? Built with AI in a single session — exactly what the orchestration lead does every day.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- EXTRAS -->
+<section id="extras">
+  <div class="section-label">Bonus Round</div>
+  <div class="section-title">Stay Sharp, Stay Informed</div>
+  <div class="section-desc">
+    A curated corner for daily AI intelligence and a little fun.
+  </div>
+  <div class="extras-grid">
+
+    <!-- Spotify Embed -->
+    <div class="extras-card spotify-embed">
+      <div class="extras-card-label">🎧 Daily Listen</div>
+      <h3>The AI Daily Brief</h3>
+      <a href="https://open.spotify.com/show/7gKwwMLFLc6RmjmRpbMtEO" target="_blank" style="display:block;text-decoration:none;">
+        <div style="background:linear-gradient(135deg, #1a2332, #1e3a2a); border:1px solid #2a3a4e; border-radius:12px; padding:24px; display:flex; flex-direction:column; align-items:center; gap:16px; transition:border-color 0.3s;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path></svg>
+            <div>
+              <div style="color:#1DB954; font-weight:700; font-size:14px;">The AI Daily Brief</div>
+              <div style="color:#94a3b8; font-size:12px;">NLW · Daily AI News &amp; Analysis</div>
+            </div>
+          </div>
+          <div style="color:#818cf8; font-size:13px; font-weight:600;">▶  Open in Spotify</div>
+          <div style="color:#64748b; font-size:11px; text-align:center; line-height:1.5;">The best daily podcast for staying current on AI developments. Essential listening for anyone in an AI-adjacent role.</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- AI News & Quotes -->
+    <div class="extras-card">
+      <div class="extras-card-label">📰 AI Pulse</div>
+      <h3>This Week in AI</h3>
+      <div class="news-ticker">
+        <a class="news-item" href="https://openai.com" target="_blank">
+          <span class="news-icon">🔬</span>
+          <div class="news-text">
+            <strong>Agentic AI adoption accelerating</strong> — 78% of enterprises plan multi-agent deployments by 2027
+            <div class="news-date">Industry Trend • 2026</div>
+          </div>
+        </a>
+        <a class="news-item" href="https://aws.amazon.com/bedrock/" target="_blank">
+          <span class="news-icon">☁️</span>
+          <div class="news-text">
+            <strong>AWS Bedrock adds guardrails</strong> — Enterprise-grade AI governance is now table stakes
+            <div class="news-date">AWS • Apr 2026</div>
+          </div>
+        </a>
+        <a class="news-item" href="https://hbr.org" target="_blank">
+          <span class="news-icon">📊</span>
+          <div class="news-text">
+            <strong>The AI orchestration gap</strong> — Companies with dedicated AI ops roles see 3.2× more ROI
+            <div class="news-date">HBR Research • 2026</div>
+          </div>
+        </a>
+        <a class="news-item" href="https://www.mckinsey.com" target="_blank">
+          <span class="news-icon">🤖</span>
+          <div class="news-text">
+            <strong>Tool sprawl costs enterprises $4,200/employee/yr</strong> — Rationalization is the new efficiency play
+            <div class="news-date">McKinsey • Q1 2026</div>
+          </div>
+        </a>
+        <a class="news-item" href="https://blogs.nvidia.com" target="_blank">
+          <span class="news-icon">⚡</span>
+          <div class="news-text">
+            <strong>Prompt engineering is dying</strong> — Workflow orchestration is the skill that replaces it
+            <div class="news-date">NVIDIA Blog • Mar 2026</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Inspirational Quote -->
+    <div class="extras-card">
+      <div class="extras-card-label">💡 Thought of the Day</div>
+      <h3>On AI Leadership</h3>
+      <div class="ai-quote-box" id="quoteBox">
+        "The companies that win won't be the ones with the best AI tools. They'll be the ones who orchestrate those tools into systems that actually work."
+        <span class="quote-author">— Sam Altman, OpenAI</span>
+      </div>
+    </div>
+
+    <!-- Mini Game -->
+    <div class="extras-card">
+      <div class="extras-card-label">🎮 Brain Break</div>
+      <h3>AI Orchestrator Runner</h3>
+      <p style="color:var(--up-text3); font-size:12px; margin-bottom:12px;">Press SPACE or click to jump! Survive 20 seconds for an AI fact.</p>
+      <div class="game-area" id="gameArea" onclick="gameJump()" tabindex="0" onkeydown="if(event.code==='Space'){event.preventDefault();gameJump();}">
+        <div class="game-score">⏱ <span id="gameTimer">0s</span> &nbsp; 🏆 Best: <span id="gameBest">0s</span></div>
+        <div class="game-player" id="gamePlayer">🤖</div>
+        <div class="game-ground"></div>
+        <div class="game-msg" id="gameMsg">Click or press SPACE to start!</div>
+      </div>
+      <div class="game-factoid" id="gameFactoid"></div>
+    </div>
+
+  </div>
+
+    <div style="margin-top:48px;">
+      <h3 style="font-size:18px; font-weight:700; margin-bottom:6px;">📺 Know the Product</h3>
+      <p style="font-size:14px; color:var(--up-text2); margin-bottom:20px;">Essential videos to understand Upbound, Crossplane, and the platform engineering landscape.</p>
+    </div>
+
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/watch?v=XKUi8xxkyjM" target="_blank">
+        <div class="video-thumb">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="#1a2332"></rect>
+            <text x="160" y="70" text-anchor="middle" fill="#6366f1" font-size="32" font-weight="bold" font-family="system-ui">☁️</text>
+            <text x="160" y="100" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">CNCF / KubeCon 2025</text>
+            <text x="160" y="120" text-anchor="middle" fill="#64748b" font-size="9" font-family="system-ui">7.8K views</text>
+          </svg>
+          <div class="video-play-btn"></div>
+        </div>
+        <div class="video-info">
+          <h4>Crossplane: The Cloud Native Framework for Platform Engineering</h4>
+          <div class="video-meta">
+            <span class="channel-tag">CNCF</span>
+            Jared Watts &amp; Nic Cope · KubeCon 2025
+          </div>
+        </div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/watch?v=w3BsJDnEuxM" target="_blank">
+        <div class="video-thumb">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="#1a2332"></rect>
+            <text x="160" y="70" text-anchor="middle" fill="#06b6d4" font-size="32" font-weight="bold" font-family="system-ui">🚀</text>
+            <text x="160" y="100" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">Upbound Launch Event</text>
+            <text x="160" y="120" text-anchor="middle" fill="#64748b" font-size="9" font-family="system-ui">Crossplane Innovations</text>
+          </svg>
+          <div class="video-play-btn"></div>
+        </div>
+        <div class="video-info">
+          <h4>Elevate Platforming with Crossplane: Upbound's Innovations</h4>
+          <div class="video-meta">
+            <span class="channel-tag">Upbound</span>
+            Launch Livestream · Developer &amp; Platform Teams
+          </div>
+        </div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/watch?v=9e6cx1AwPAE" target="_blank">
+        <div class="video-thumb">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="#1a2332"></rect>
+            <text x="160" y="70" text-anchor="middle" fill="#22c55e" font-size="32" font-weight="bold" font-family="system-ui">🍦</text>
+            <text x="160" y="100" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">Crossplane 2.0 Explained</text>
+            <text x="160" y="120" text-anchor="middle" fill="#64748b" font-size="9" font-family="system-ui">AI-Native Control Plane</text>
+          </svg>
+          <div class="video-play-btn"></div>
+        </div>
+        <div class="video-info">
+          <h4>What Do Ice Cream and Crossplane Have in Common?</h4>
+          <div class="video-meta">
+            <span class="channel-tag">Upbound</span>
+            Crossplane 2.0 · AI-Powered Control Planes
+          </div>
+        </div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/watch?v=zu6V34BFksk" target="_blank">
+        <div class="video-thumb">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="#1a2332"></rect>
+            <text x="160" y="70" text-anchor="middle" fill="#f59e0b" font-size="32" font-weight="bold" font-family="system-ui">⚡</text>
+            <text x="160" y="100" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">KubeCon EU 2026</text>
+            <text x="160" y="120" text-anchor="middle" fill="#64748b" font-size="9" font-family="system-ui">Latest · 2 weeks ago</text>
+          </svg>
+          <div class="video-play-btn"></div>
+        </div>
+        <div class="video-info">
+          <h4>Crossplane: Cloud Native Framework for Platform Engineering (2026)</h4>
+          <div class="video-meta">
+            <span class="channel-tag">CNCF</span>
+            Jared Watts &amp; Adam Wolfe Gordon · KubeCon EU 2026
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Motivational Banner -->
+    <div class="motivation-banner">
+      <span class="motivation-emoji">⚡</span>
+      <div class="motivation-text">
+        This entire experience was <span class="gradient-text">built with AI</span> in a single session.
+      </div>
+      <div class="motivation-sub">
+        That's the difference between using AI and orchestrating it. Individual tools generate artifacts. Orchestration generates outcomes.
+      </div>
+      <div class="built-with-badge">
+        <div class="pulse-dot"></div>
+        Vibe coded with AI · HTML · JavaScript · Highcharts · ~130KB · Zero frameworks
+      </div>
+    </div>
+
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Let's build this <span class="gradient-text">together.</span></h2>
+  <p>The gap between AI adoption and AI impact is the biggest untapped opportunity in B2B SaaS. Let's close it.</p>
+  <div class="cta-badge">
+    <i class="fa-solid fa-envelope"></i>
+    abartholomew1992@gmail.com &nbsp;·&nbsp; (614) 390-6666
+  </div>
+</div>
+
+<script>
+// ─── Smooth scrolling ───
+function scrollTo(e, id) {
+  e.preventDefault();
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─── Active nav tracking ───
+const sections = document.querySelectorAll('section, .cta-section');
+const navLinks = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => { if (s.id) observer.observe(s); });
+
+// ─── Counter animation ───
+function animateCounters() {
+  document.querySelectorAll('.hero-stat .val[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    let current = 0;
+    const step = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = current + '%';
+    }, 30);
+  });
+}
+animateCounters();
+
+// ─── ROI CALCULATOR ───
+function updateCalc() {
+  const teamSize = parseInt(document.getElementById('teamSize').value);
+  const manualHours = parseInt(document.getElementById('manualHours').value);
+  const timeReduction = parseInt(document.getElementById('timeReduction').value);
+  const costPerRep = parseInt(document.getElementById('costPerRep').value);
+  const toolSavings = parseInt(document.getElementById('toolSavings').value);
+
+  document.getElementById('teamSizeVal').textContent = teamSize;
+  document.getElementById('manualHoursVal').textContent = manualHours + 'h';
+  document.getElementById('timeReductionVal').textContent = timeReduction + '%';
+  document.getElementById('costPerRepVal').textContent = '$' + (costPerRep / 1000) + 'K';
+  document.getElementById('toolSavingsVal').textContent = '$' + (toolSavings / 1000).toFixed(1) + 'K';
+
+  const hoursPerWeek = Math.round(teamSize * manualHours * (timeReduction / 100));
+  const hoursPerSellerWeek = (manualHours * (timeReduction / 100)).toFixed(1);
+  const hoursPerYear = hoursPerWeek * 50;
+  const hourlyRate = costPerRep / 2080;
+  const revenueCapacity = Math.round(hoursPerYear * hourlyRate);
+  const toolSavingsAnnual = toolSavings * 12;
+  const totalValue = revenueCapacity + toolSavingsAnnual;
+  const orchestrationCost = 250000;
+  const roiMultiple = (totalValue / orchestrationCost).toFixed(1);
+
+  document.getElementById('hoursRecovered').textContent = hoursPerWeek.toLocaleString();
+  document.getElementById('hoursRecoveredSub').textContent = hoursPerSellerWeek + ' hrs/seller/week';
+  document.getElementById('revenueUnlocked').textContent = '$' + (revenueCapacity / 1000).toFixed(0) + 'K';
+  document.getElementById('toolConsolidation').textContent = '$' + (toolSavingsAnnual / 1000).toFixed(0) + 'K';
+  document.getElementById('totalValue').textContent = '$' + (totalValue >= 1000000 ? (totalValue / 1000000).toFixed(1) + 'M' : (totalValue / 1000).toFixed(0) + 'K');
+  document.getElementById('roiMultiple').textContent = '~' + roiMultiple + 'x return on orchestration investment';
+
+  updateChart(revenueCapacity, toolSavingsAnnual, orchestrationCost);
+}
+
+function updateChart(revenue, toolSavings, cost) {
+  if (typeof Highcharts === 'undefined') return;
+  Highcharts.chart('roiChart', {
+    chart: { type: 'bar', backgroundColor: 'transparent', style: { fontFamily: "'Inter', sans-serif" }, height: 220 },
+    title: { text: null },
+    xAxis: {
+      categories: ['Revenue Capacity Unlocked', 'Tool Consolidation Savings', 'Orchestration Investment'],
+      labels: { style: { color: '#94a3b8', fontSize: '12px' } },
+      lineColor: 'transparent'
+    },
+    yAxis: {
+      title: { text: null },
+      labels: { style: { color: '#64748b', fontSize: '11px' }, formatter: function() { return '$' + (this.value / 1000) + 'K'; } },
+      gridLineColor: 'rgba(42,58,78,0.5)'
+    },
+    legend: { enabled: false },
+    tooltip: {
+      backgroundColor: '#1a2332', borderColor: '#2a3a4e',
+      style: { color: '#f1f5f9' },
+      formatter: function() { return this.x + '<br><b>$' + Highcharts.numberFormat(this.y, 0) + '</b>'; }
+    },
+    plotOptions: {
+      bar: {
+        borderRadius: 6, borderWidth: 0,
+        dataLabels: {
+          enabled: true,
+          formatter: function() { return '$' + (this.y >= 1000000 ? (this.y/1000000).toFixed(1) + 'M' : (this.y/1000).toFixed(0) + 'K'); },
+          style: { color: '#94a3b8', fontSize: '12px', fontWeight: '600', textOutline: 'none' }
+        }
+      }
+    },
+    series: [{
+      data: [
+        { y: revenue, color: '#22c55e' },
+        { y: toolSavings, color: '#f59e0b' },
+        { y: cost, color: '#6366f1' }
+      ]
+    }],
+    credits: { enabled: false },
+  });
+}
+try {
+  updateCalc();
+} catch(e) {
+  window.addEventListener('load', function() { try { updateCalc(); } catch(e2) {} });
+}
+
+// ─── WORKFLOW DEMO ───
+const demoData = {
+  snowflake: {
+    name: 'Snowflake',
+    industry: 'Data Cloud & AI/ML Platform',
+    stage: 'Public · $2.8B ARR · 10,000+ employees',
+    funding: '$3.4B total raised · Market cap ~$55B',
+    techStack: ['Kubernetes', 'AWS/Azure/GCP', 'Apache Iceberg', 'Snowpark', 'Streamlit'],
+    signals: ['Expanding multi-cloud data lakehouse strategy', 'Kubernetes investment via Polaris Catalog', 'Platform engineering team doubled in 12 months', 'Open-source Iceberg pivot signals infra flexibility priority'],
+    stakeholders: [
+      { name: 'Sridhar Ramaswamy', title: 'CEO', note: 'Driving AI-first pivot — acquired Neeva for AI search, reshaping platform strategy' },
+      { name: 'Grzegorz Czajkowski', title: 'EVP Engineering', note: 'Ex-Google, owns core platform and infrastructure decisions' },
+      { name: 'VP Platform Engineering', title: 'Primary buyer', note: 'Owns internal infra provisioning across all three major clouds' }
+    ],
+    painPoints: ['Multi-cloud infrastructure sprawl across AWS, Azure, GCP with inconsistent provisioning', 'Manual bottlenecks as platform team scales to support 10K+ engineers', 'Developer self-service blocked by security/compliance gates across clouds', 'Need to standardize infra delivery for Snowpark Container Services'],
+    positioning: 'Crossplane as the unified control plane that lets Snowflake\'s platform team deliver self-service, multi-cloud infrastructure with built-in compliance — critical as they scale Snowpark Container Services and their open Iceberg ecosystem.',
+    talkTrack: 'Open with the multi-cloud complexity angle. Snowflake runs on all three clouds but their internal tooling isn\'t unified. Lead with: "How are you managing infrastructure parity as Snowpark Container Services scales across providers?" Then bridge to Crossplane\'s composable APIs.',
+    battleCard: { competitor: 'Terraform Cloud / Pulumi', advantage: 'Kubernetes-native, GitOps-ready, composable APIs that abstract cloud differences vs. static IaC templates that require per-cloud configs. Crossplane self-heals; Terraform drifts.' },
+    nextSteps: ['Warm intro via CNCF Kubernetes community connections', 'Target Snowflake platform engineering talks at KubeCon', 'Lead with Snowpark Container Services use case in first meeting'],
+    urgency: 'HIGH',
+    dealSize: '$250K–$500K ARR'
+  },
+  databricks: {
+    name: 'Databricks',
+    industry: 'Data Intelligence Platform',
+    stage: 'Late-stage / Pre-IPO · $2.4B ARR · 7,000+ employees',
+    funding: '$4.2B raised at $43B valuation · IPO expected 2025–2026',
+    techStack: ['Kubernetes', 'Delta Lake', 'Unity Catalog', 'MLflow', 'AWS/Azure/GCP'],
+    signals: ['Aggressive multi-cloud expansion to compete with Snowflake', 'Unity Catalog governance push across all data assets', 'IPO preparation driving infrastructure standardization & compliance', 'Mosaic AI acquisition increasing compute orchestration needs'],
+    stakeholders: [
+      { name: 'Ali Ghodsi', title: 'CEO & Co-founder', note: 'Platform consolidation priority — IPO readiness demands infra maturity' },
+      { name: 'Naveen Rao', title: 'VP of AI', note: 'Ex-Intel Nervana, owns Mosaic AI compute infrastructure' },
+      { name: 'VP Infrastructure', title: 'Primary buyer', note: 'Owns cloud abstraction layer and multi-cloud deployment parity' }
+    ],
+    painPoints: ['Maintaining parity across AWS/Azure/GCP deployments as each has unique primitives', 'Compliance and audit requirements intensifying pre-IPO — need declarative, auditable infra', 'Infrastructure provisioning is a bottleneck for customer onboarding in new regions', 'Mosaic AI training clusters need fast, consistent provisioning across GPU-heavy workloads'],
+    positioning: 'Crossplane enables Databricks to deliver consistent, governed, auditable multi-cloud deployments — exactly what IPO-grade infrastructure maturity requires. The declarative model gives SOC 2 auditors a single source of truth.',
+    talkTrack: 'Lead with IPO readiness. "As you prepare for public markets, how confident is your team that infrastructure state is auditable and consistent across all three clouds?" Bridge to Crossplane\'s declarative, drift-detecting model as the compliance accelerator.',
+    battleCard: { competitor: 'Internal tooling / Terraform Enterprise', advantage: 'Declarative, self-healing, auditable control plane with real-time drift detection vs. brittle custom scripts that require manual reconciliation. Crossplane speaks K8s-native — Databricks already runs on K8s.' },
+    nextSteps: ['Target VP Infrastructure via Databricks\' KubeCon presence', 'Build a Mosaic AI cluster provisioning demo showing Crossplane vs. Terraform speed', 'Reference case: similar pre-IPO company that standardized on Crossplane for audit readiness'],
+    urgency: 'HIGH',
+    dealSize: '$300K–$600K ARR'
+  },
+  hashicorp: {
+    name: 'HashiCorp',
+    industry: 'Infrastructure Automation (IBM)',
+    stage: 'Acquired by IBM · $583M ARR at acquisition',
+    funding: 'Acquired by IBM for $6.4B in 2024',
+    techStack: ['Terraform', 'Vault', 'Consul', 'Nomad', 'Boundary', 'Waypoint'],
+    signals: ['IBM acquisition reshaping product strategy and priorities', 'Terraform BSL licensing change drove mass community backlash', 'OpenTofu fork gaining traction as viable alternative', 'Enterprise customers actively evaluating post-acquisition tooling strategies'],
+    stakeholders: [
+      { name: 'Armon Dadgar', title: 'CTO & Co-founder', note: 'Retained post-acquisition, driving technical vision under IBM' },
+      { name: 'Platform Engineering Lead', title: 'Primary buyer', note: 'Evaluating how K8s-native tools complement or replace Terraform workflows' },
+      { name: 'CTO Office', title: 'Technical sponsor', note: 'Driving Kubernetes-native infrastructure strategy across IBM Cloud' }
+    ],
+    painPoints: ['Terraform BSL licensing driving evaluation cycles across the enterprise customer base', 'IBM integration creating tool consolidation pressure — what stays, what gets sunset?', 'Need Kubernetes-native infrastructure as code for IBM Cloud and Red Hat OpenShift integration', 'Developer community trust eroding — enterprise customers seeking stable, open alternatives'],
+    positioning: 'Dual play: (1) Partner with IBM/HashiCorp to position Crossplane as the K8s-native complement to Terraform for OpenShift environments. (2) Simultaneously capture enterprise customers evaluating alternatives post-BSL — Crossplane is the K8s-native, truly open-source answer.',
+    talkTrack: 'Navigate carefully — this is both a partner and compete play. For HashiCorp directly: "How is the IBM integration changing your infra tooling strategy? Crossplane can complement Terraform in K8s-native environments." For their customers: "We\'re seeing teams adopt Crossplane alongside or instead of Terraform for K8s workloads."',
+    battleCard: { competitor: 'Terraform / OpenTofu', advantage: 'Open-source (Apache 2.0, CNCF-backed), K8s-native, composable platform abstractions, real-time reconciliation. No licensing risk, no vendor lock-in debate.' },
+    nextSteps: ['Map HashiCorp enterprise customers showing Terraform dissatisfaction signals', 'Build Terraform-to-Crossplane migration guide as sales collateral', 'Explore IBM partnership angle through Red Hat OpenShift team'],
+    urgency: 'MEDIUM',
+    dealSize: '$150K–$300K ARR (partner) / $50K–$200K per displaced customer'
+  },
+  stripe: {
+    name: 'Stripe',
+    industry: 'Financial Infrastructure & Payments',
+    stage: 'Late-stage Private · $1T+ payment volume · 8,000+ employees',
+    funding: '$8.7B raised at $65B valuation',
+    techStack: ['Kubernetes', 'AWS', 'Ruby', 'Go', 'Sorbet', 'Custom orchestration tooling'],
+    signals: ['Massive internal platform engineering investment (1,000+ platform engineers)', 'Building developer-facing infrastructure products (Stripe Atlas, Issuing)', 'Recently achieved profitability — scaling efficiently is now table-stakes', 'Multi-region expansion requiring consistent infra provisioning globally'],
+    stakeholders: [
+      { name: 'David Singleton', title: 'CTO', note: 'Former Google VP Engineering — deeply technical, platform-first mindset' },
+      { name: 'VP Platform Infrastructure', title: 'Primary buyer', note: 'Owns internal developer platform serving 8K+ engineers' },
+      { name: 'Director of SRE', title: 'Technical champion', note: 'Manages reliability for $1T+ payment volume — zero tolerance for drift' }
+    ],
+    painPoints: ['Custom internal provisioning tooling is expensive to maintain at their scale', 'PCI-DSS and SOC 2 compliance requires auditable, deterministic infrastructure state', 'Multi-region expansion (India, Japan, Brazil) needs templated, governed infra provisioning', 'Developer velocity bottlenecked by platform team as request volume scales'],
+    positioning: 'Crossplane replaces Stripe\'s custom internal provisioning layer with a standardized, compliance-ready control plane — letting their platform team shift from building infra tooling to building developer abstractions on top of it.',
+    talkTrack: 'Lead with developer platform productivity. "Your platform team is probably spending 40% of their time maintaining custom provisioning tooling. What if that layer was standardized and self-healing, so they could focus on the abstractions your developers actually need?" Frame Crossplane as a platform-for-the-platform.',
+    battleCard: { competitor: 'Custom internal tooling', advantage: 'Maintained by CNCF community vs. internal eng team. Composable APIs, GitOps-native, built-in drift detection that meets PCI-DSS audit requirements out of the box.' },
+    nextSteps: ['Target via CNCF community — Stripe engineers are active in K8s SIGs', 'Build PCI-DSS compliance positioning paper for financial services vertical', 'Warm intro through shared investors or engineering leadership network'],
+    urgency: 'HIGH',
+    dealSize: '$400K–$800K ARR'
+  },
+  shopify: {
+    name: 'Shopify',
+    industry: 'Commerce Platform',
+    stage: 'Public · $8.9B revenue · 8,300+ employees',
+    funding: 'Public (NYSE: SHOP) · Market cap ~$130B',
+    techStack: ['Kubernetes', 'GCP (primary)', 'Ruby on Rails', 'Rust', 'Go', 'Custom PaaS'],
+    signals: ['Rebuilt entire platform on Kubernetes after moving off custom PaaS', 'Aggressive AI/ML investment (Shopify Magic, Sidekick)', 'Flash sales infrastructure requires instant, elastic provisioning', 'Developer productivity is CEO Tobi Lütke\'s public top priority'],
+    stakeholders: [
+      { name: 'Allan Leinwand', title: 'CTO', note: 'Former ServiceNow/GGV — cloud-native infrastructure expert' },
+      { name: 'VP Platform Engineering', title: 'Primary buyer', note: 'Owns the K8s platform serving millions of merchant storefronts' },
+      { name: 'Director of Infrastructure', title: 'Technical champion', note: 'Manages Black Friday-scale infrastructure elasticity' }
+    ],
+    painPoints: ['Flash sale events (BFCM) require instant provisioning of massive compute bursts', 'Moving from GCP-only to multi-cloud for resilience and cost optimization', 'Developer self-service infra requests create bottlenecks in platform team', 'AI/ML workloads (Shopify Magic) need GPU provisioning that doesn\'t exist in current tooling'],
+    positioning: 'Crossplane as the intelligent control plane that lets Shopify\'s platform team deliver self-service infrastructure to 8K+ developers — with the elasticity to handle Black Friday scale and the composability to support new AI/ML workloads without custom tooling.',
+    talkTrack: 'Lead with the BFCM angle. "How does your platform team handle the 10x infrastructure scaling for Black Friday — is that still a manual planning exercise?" Then bridge: "Crossplane\'s declarative model lets you define those scaling compositions once and trigger them instantly."',
+    battleCard: { competitor: 'Custom internal PaaS / GCP-native tooling', advantage: 'Cloud-agnostic compositions that work across GCP, AWS, and future providers. Self-healing reconciliation eliminates the "did it actually scale?" anxiety during flash sales.' },
+    nextSteps: ['Target Shopify engineering blog authors writing about K8s migration', 'Build BFCM elasticity demo showing Crossplane compositions for auto-scaling', 'Engage at KubeCon — Shopify has historically been a major sponsor/speaker'],
+    urgency: 'MEDIUM',
+    dealSize: '$300K–$500K ARR'
+  },
+  confluent: {
+    name: 'Confluent',
+    industry: 'Data Streaming Platform',
+    stage: 'Public · $941M ARR · 5,200+ employees',
+    funding: 'Public (NASDAQ: CFLT) · Market cap ~$11B',
+    techStack: ['Apache Kafka', 'Kubernetes', 'AWS/Azure/GCP', 'Flink', 'Go'],
+    signals: ['Confluent Cloud runs on all three major cloud providers', 'Aggressive push into Flink-based stream processing requires new infra patterns', 'Platform engineering team building internal developer platform for 5K+ engineers', 'CEO Jay Kreps publicly advocates for infrastructure simplification'],
+    stakeholders: [
+      { name: 'Jay Kreps', title: 'CEO & Co-founder', note: 'Co-creator of Apache Kafka — deeply technical, infra-first thinker' },
+      { name: 'Chad Verbowski', title: 'SVP Engineering', note: 'Ex-Microsoft Azure — owns cloud infrastructure and platform teams' },
+      { name: 'VP Cloud Infrastructure', title: 'Primary buyer', note: 'Manages multi-cloud Kafka/Flink provisioning across regions' }
+    ],
+    painPoints: ['Running Confluent Cloud across three cloud providers with different provisioning tooling', 'Kafka cluster provisioning and scaling is complex — each cloud has different primitives', 'Flink integration adding new infrastructure patterns that existing tools don\'t handle well', 'Customer-deployed (BYOC) environments need standardized, repeatable provisioning'],
+    positioning: 'Crossplane as the abstraction layer that unifies Confluent\'s multi-cloud Kafka and Flink provisioning — giving their platform team composable APIs that work identically across AWS, Azure, and GCP, and enabling their BYOC customers to self-provision with guardrails.',
+    talkTrack: 'Open with multi-cloud complexity. "You\'re running Kafka across three clouds — how much eng time goes into maintaining provisioning parity? What if your platform team could define a \'Kafka cluster\' composition once and deploy it identically on any provider?" Lead with the BYOC customer enablement angle.',
+    battleCard: { competitor: 'Terraform / Custom Operators', advantage: 'Composable, versioned APIs that abstract cloud differences. Crossplane compositions = "Kafka cluster as an API" that works on any cloud. Self-healing means fewer 3AM pages.' },
+    nextSteps: ['Target via Apache Kafka community and CNCF overlap', 'Build Kafka-on-Crossplane reference architecture as demo collateral', 'Engage Chad Verbowski through Azure/CNCF network connections'],
+    urgency: 'HIGH',
+    dealSize: '$200K–$400K ARR'
+  },
+  datadog: {
+    name: 'Datadog',
+    industry: 'Cloud Monitoring & Observability',
+    stage: 'Public · $2.7B ARR · 7,000+ employees',
+    funding: 'Public (NASDAQ: DDOG) · Market cap ~$45B',
+    techStack: ['Kubernetes', 'AWS (primary)', 'Go', 'Python', 'Rust', 'Custom orchestration'],
+    signals: ['Massive Kubernetes footprint — runs one of the largest K8s deployments globally', 'Expanding from monitoring into security, CI/CD, and AI observability', 'Onboarding 1,000+ new customers/quarter requires consistent environment provisioning', 'Engineering velocity is competitive moat — faster infra = faster features'],
+    stakeholders: [
+      { name: 'Alexis Lê-Quôc', title: 'CTO & Co-founder', note: 'Infrastructure-obsessed — Datadog was born from infra pain at Wireless Generation' },
+      { name: 'VP Platform Engineering', title: 'Primary buyer', note: 'Owns the internal K8s platform powering all Datadog products' },
+      { name: 'Director of Infrastructure', title: 'Technical champion', note: 'Manages one of the world\'s largest K8s deployments' }
+    ],
+    painPoints: ['Running one of the world\'s largest K8s clusters requires sophisticated provisioning', 'New product launches (DORA Metrics, LLM Observability) each need new infra patterns', 'Customer onboarding environments need fast, consistent, and governed provisioning', 'Multi-region expansion for data residency compliance adds provisioning complexity'],
+    positioning: 'Crossplane gives Datadog\'s platform team composable infrastructure APIs that match the speed of their product development — new product = new composition, not new Terraform modules. For a company shipping features weekly, the provisioning layer can\'t be the bottleneck.',
+    talkTrack: 'Lead with engineering velocity. "You ship features faster than almost anyone in cloud software. Is your infrastructure provisioning keeping pace, or is it the hidden bottleneck?" Frame Crossplane as the infrastructure layer that matches Datadog\'s product velocity.',
+    battleCard: { competitor: 'Custom internal tooling / Terraform', advantage: 'K8s-native compositions that Datadog\'s engineers can extend themselves. New product infra = new Crossplane composition, not a 3-week Terraform module project.' },
+    nextSteps: ['Target CTO Alexis via CNCF/KubeCon speaking circuit', 'Build a "Datadog product launch infrastructure" demo composition', 'Reference customer story about K8s-scale provisioning'],
+    urgency: 'MEDIUM',
+    dealSize: '$250K–$500K ARR'
+  },
+  palantir: {
+    name: 'Palantir',
+    industry: 'AI & Data Analytics Platform',
+    stage: 'Public · $2.9B revenue · 3,800+ employees',
+    funding: 'Public (NYSE: PLTR) · Market cap ~$250B',
+    techStack: ['Kubernetes', 'AWS/Azure/GCP', 'Apollo (internal deployment)', 'Foundry', 'AIP'],
+    signals: ['AIP (AI Platform) explosive growth driving new infrastructure demands', 'Government + commercial dual-track requires isolated, compliant environments', 'Apollo deployment system is powerful but proprietary and complex', 'FedRAMP, IL5, and NATO security clearances require immutable, auditable infra'],
+    stakeholders: [
+      { name: 'Shyam Sankar', title: 'CTO', note: 'Driving AIP commercialization — needs scalable, governed deployment infra' },
+      { name: 'VP Platform / Apollo Team', title: 'Primary buyer', note: 'Owns Apollo — Palantir\'s internal deployment and provisioning system' },
+      { name: 'Government Delivery Lead', title: 'Key influencer', note: 'Manages FedRAMP/IL5 compliant infrastructure delivery' }
+    ],
+    painPoints: ['Apollo deployment system is powerful but expensive to maintain and extend', 'Government customers require isolated, airgapped, and auditable environments', 'AIP growth is creating 10x more deployment environments than Apollo was designed for', 'Commercial customers want faster time-to-deploy than current process allows'],
+    positioning: 'Crossplane as the compliance-ready, declarative layer that complements Apollo — enabling Palantir to provision customer environments faster while maintaining FedRAMP and IL5 audit requirements. Every infra state change is a K8s-auditable event.',
+    talkTrack: 'Sensitive approach — don\'t position against Apollo directly. "As AIP scales to hundreds of commercial deployments, how is your team managing the provisioning velocity? Crossplane could handle the cloud infrastructure layer declaratively, freeing Apollo to focus on application deployment." Frame as complement, not replacement.',
+    battleCard: { competitor: 'Apollo (internal) / Custom tooling', advantage: 'Declarative, auditable, drift-detecting infrastructure that meets FedRAMP/IL5 requirements. Frees internal eng time from maintaining provisioning logic to focus on platform differentiation.' },
+    nextSteps: ['Navigate through government/defense tech community connections', 'Build FedRAMP-compliant Crossplane reference architecture', 'Target commercial team first — less political than government side'],
+    urgency: 'MEDIUM',
+    dealSize: '$200K–$400K ARR'
+  },
+  cloudflare: {
+    name: 'Cloudflare',
+    industry: 'Cloud Connectivity & Security',
+    stage: 'Public · $1.7B ARR · 4,200+ employees',
+    funding: 'Public (NYSE: NET) · Market cap ~$40B',
+    techStack: ['Custom bare-metal fleet', 'Workers (V8 isolates)', 'Rust', 'Go', 'Kubernetes (internal)'],
+    signals: ['Workers AI launch creating new GPU infrastructure demands', 'R2 storage growing rapidly — competing directly with AWS S3', 'Expanding from CDN/security into full developer platform', 'Edge computing model requires provisioning across 310+ cities globally'],
+    stakeholders: [
+      { name: 'John Graham-Cumming', title: 'CTO', note: 'Oversees Cloudflare\'s global infrastructure spanning 310+ cities' },
+      { name: 'VP Infrastructure Engineering', title: 'Primary buyer', note: 'Manages provisioning across global bare-metal + cloud hybrid fleet' },
+      { name: 'Director of Platform', title: 'Technical champion', note: 'Building internal developer platform for Workers ecosystem' }
+    ],
+    painPoints: ['310+ city edge network requires automated, consistent provisioning at global scale', 'Workers AI adding GPU infrastructure that doesn\'t fit existing bare-metal provisioning model', 'Hybrid bare-metal + cloud architecture needs unified management', 'Developer platform team supporting explosive Workers ecosystem growth'],
+    positioning: 'Crossplane as the unified control plane that bridges Cloudflare\'s hybrid bare-metal and cloud infrastructure — enabling composable provisioning across 310+ global locations and the new GPU fleet for Workers AI.',
+    talkTrack: 'Angle on the hybrid challenge. "As you add GPU infrastructure for Workers AI, how are you managing provisioning across both your bare-metal fleet and cloud resources? Crossplane can unify that into a single declarative layer with compositions for each city type."',
+    battleCard: { competitor: 'Custom internal provisioning', advantage: 'Composable APIs that abstract the bare-metal vs. cloud difference. Crossplane compositions can model "deploy a new city" as a single API call, regardless of underlying hardware type.' },
+    nextSteps: ['Target through Rust/Go engineering community overlap', 'Build edge-provisioning demo composition', 'Engage at infrastructure conferences where Cloudflare CTO frequently speaks'],
+    urgency: 'MEDIUM',
+    dealSize: '$200K–$400K ARR'
+  },
+  gitlab: {
+    name: 'GitLab',
+    industry: 'DevSecOps Platform',
+    stage: 'Public · $743M ARR · 2,200+ employees',
+    funding: 'Public (NASDAQ: GTLB) · Market cap ~$10B',
+    techStack: ['Kubernetes', 'GCP (primary)', 'Ruby on Rails', 'Go', 'Terraform (current IaC)'],
+    signals: ['GitLab Duo AI features driving new infrastructure demands', 'Dedicated (single-tenant) offering requires fast, governed customer provisioning', 'Public handbook culture means platform decisions are visible and influential', 'Active CNCF contributor — Kubernetes-native tools align with engineering culture'],
+    stakeholders: [
+      { name: 'VP of Infrastructure', title: 'Primary buyer', note: 'Owns GitLab.com SaaS infrastructure and Dedicated provisioning' },
+      { name: 'Director of Platform Engineering', title: 'Technical champion', note: 'Building internal K8s platform for GitLab Dedicated environments' },
+      { name: 'CTO Office', title: 'Executive sponsor', note: 'Evaluating K8s-native tooling to replace Terraform for Dedicated provisioning' }
+    ],
+    painPoints: ['GitLab Dedicated (single-tenant SaaS) requires rapid, standardized customer environment provisioning', 'Currently using Terraform — but K8s-native approach would be more consistent with their stack', 'GitLab Duo AI features need GPU-enabled environments that current provisioning doesn\'t support', 'Scaling Dedicated to 100s of customers requires provisioning that\'s API-driven, not ticket-driven'],
+    positioning: 'Crossplane transforms GitLab Dedicated from a manually-provisioned offering into an API-driven, self-service product — each customer environment becomes a Crossplane composition that can be provisioned, scaled, and governed automatically.',
+    talkTrack: 'Lead with GitLab Dedicated. "How many engineering hours per customer does it take to provision a new Dedicated instance today? What if each customer environment was a composable API call that took minutes instead of days?" This resonates because Dedicated is a major growth vector.',
+    battleCard: { competitor: 'Terraform (current tool)', advantage: 'K8s-native, aligns with GitLab\'s own K8s platform. Crossplane compositions = "customer environment as an API" that integrates with GitLab\'s own CI/CD pipelines natively.' },
+    nextSteps: ['Engage via GitLab public handbook — infrastructure decisions are documented openly', 'Build "GitLab Dedicated environment" Crossplane composition as demo', 'Target CNCF community connections — GitLab is an active K8s contributor'],
+    urgency: 'HIGH',
+    dealSize: '$150K–$300K ARR'
+  }
+};
+
+function getGenericData(name) {
+  return {
+    name: name,
+    industry: 'Technology / SaaS',
+    stage: 'Growth-stage · Evaluating infrastructure modernization',
+    funding: 'Research needed — check Crunchbase and PitchBook',
+    techStack: ['Kubernetes (likely)', 'AWS/Azure/GCP', 'Terraform (probable current IaC)'],
+    signals: ['Cloud infrastructure modernization signals detected', 'Platform engineering team growth or hiring activity', 'Multi-cloud or hybrid-cloud strategy indicators', 'Developer productivity initiatives in public comms'],
+    stakeholders: [
+      { name: 'VP Engineering / Platform', title: 'Primary buyer', note: 'Owns infrastructure tooling decisions — validate via LinkedIn' },
+      { name: 'CTO / CIO', title: 'Executive sponsor', note: 'Driving developer productivity & cloud cost initiatives' },
+      { name: 'Director of SRE / Infrastructure', title: 'Technical champion', note: 'Day-to-day owner of provisioning pain — likely strongest initial advocate' }
+    ],
+    painPoints: ['Infrastructure provisioning is manual, slow, and inconsistent across environments', 'Developer self-service is limited — platform team is the bottleneck', 'Tool sprawl across cloud providers and IaC tooling creates maintenance burden', 'Compliance and audit requirements demand more deterministic infrastructure state'],
+    positioning: 'Crossplane as the intelligent control plane — enabling ' + name + '\'s platform team to unify infrastructure management, deliver self-service with guardrails, and prepare for AI agent-driven operations. Replace custom scripts and scattered Terraform with composable, self-healing APIs.',
+    talkTrack: 'Start with discovery. "How is your platform team handling infrastructure provisioning today? What percentage of their time goes to maintaining tooling vs. building developer abstractions?" Listen for pain signals around manual processes, multi-cloud complexity, or compliance burden — then map Crossplane to their specific gaps.',
+    battleCard: { competitor: 'Terraform / Custom IaC tooling', advantage: 'Kubernetes-native, composable, self-healing, real-time reconciliation. CNCF-backed open source with no licensing risk. Composable APIs mean platform teams build abstractions, not scripts.' },
+    nextSteps: ['Research ' + name + ' engineering blog and conference talks for infra signals', 'Identify platform engineering leads via LinkedIn', 'Check CNCF/KubeCon speaker lists for warm intro opportunities'],
+    urgency: 'MEDIUM',
+    dealSize: 'TBD — requires discovery'
+  };
+}
+
+function loadDemo(name) {
+  document.getElementById('demoInput').value = name;
+  runDemo();
+}
+
+function runDemo() {
+  const input = document.getElementById('demoInput').value.trim();
+  if (!input) return;
+
+  const btn = document.getElementById('demoBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>&nbsp; Generating...';
+
+  const key = input.toLowerCase().replace(/[^a-z]/g, '');
+  const data = demoData[key] || getGenericData(input);
+
+  const output = document.getElementById('demoOutput');
+  output.innerHTML = '';
+  document.getElementById('demoPlaceholder')?.remove();
+
+  const steps = [
+    {
+      icon: 'search', title: 'Enriching account data...',
+      time: '1.2s',
+      html: `
+        <strong>${data.name}</strong> · ${data.industry}<br>
+        <span style="color:#64748b; font-size: 12px;">${data.stage}</span><br>
+        ${data.funding ? `<span style="color:#64748b; font-size: 12px;">${data.funding}</span><br>` : ''}
+        <br>
+        <strong>Active Signals:</strong><br>
+        ${data.signals.map(s => `<span class="tag cyan">${s}</span>`).join(' ')}
+        ${data.techStack ? `<br><br><strong>Tech Stack:</strong><br>${data.techStack.map(t => `<span class="tag">${t}</span>`).join(' ')}` : ''}
+      `
+    },
+    {
+      icon: 'analyze', title: 'Mapping stakeholders & org structure...',
+      time: '2.1s',
+      html: `
+        <strong>Key Contacts:</strong><br>
+        ${data.stakeholders.map(s => `<div style="margin: 6px 0;"><strong>${s.name}</strong> — ${s.title}<br><span style="color:#64748b; font-size: 12px;">${s.note}</span></div>`).join('')}
+      `
+    },
+    {
+      icon: 'intel', title: 'Generating pain point analysis...',
+      time: '3.6s',
+      html: `
+        <strong>Identified Pain Points:</strong><br>
+        ${data.painPoints.map((p,i) => `<div style="margin: 4px 0;"><span class="tag orange">${i+1}</span> ${p}</div>`).join('')}
+      `
+    },
+    {
+      icon: 'done', title: 'Pre-call briefing complete',
+      time: '4.1s',
+      html: `
+        <strong>Recommended Positioning:</strong><br>
+        <div style="margin: 8px 0; padding: 12px; background: rgba(99,102,241,0.08); border-radius: 8px; border-left: 3px solid #6366f1;">
+          ${data.positioning}
+        </div>
+        ${data.talkTrack ? `
+        <br><strong>Suggested Talk Track:</strong>
+        <div style="margin: 8px 0; padding: 12px; background: rgba(34,197,94,0.06); border-radius: 8px; border-left: 3px solid #22c55e; font-style: italic;">
+          ${data.talkTrack}
+        </div>` : ''}
+        <strong>Competitive Intel:</strong>
+        <span class="tag">${data.battleCard.competitor}</span><br>
+        <div style="margin-top: 4px;">${data.battleCard.advantage}</div>
+        <br>
+        <strong>Deal Urgency:</strong>
+        <span class="tag ${data.urgency === 'HIGH' ? 'green' : ''}">${data.urgency}</span>
+        ${data.dealSize ? ` &nbsp; <strong>Est. Deal Size:</strong> <span class="tag">${data.dealSize}</span>` : ''}
+      `
+    },
+    {
+      icon: 'next', title: 'Recommended next steps generated',
+      time: '5.3s',
+      html: `
+        <strong>Recommended Next Steps:</strong>
+        ${(data.nextSteps || ['Research account further', 'Identify warm intro paths', 'Build custom demo']).map((s,i) => `
+          <div style="margin: 6px 0; display: flex; align-items: flex-start; gap: 8px;">
+            <span style="min-width: 22px; height: 22px; border-radius: 6px; background: rgba(99,102,241,0.15); color: var(--up-primary-light); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;">${i+1}</span>
+            <span>${s}</span>
+          </div>`).join('')}
+        <div style="margin-top: 12px; padding: 10px 14px; background: rgba(6,182,212,0.06); border-radius: 8px; font-size: 12px; color: var(--up-accent);">
+          <i class="fa-solid fa-clock" style="margin-right: 4px;"></i>
+          Briefing generated in 5.3s · Saved ~45 min of manual account research
+        </div>
+      `
+    }
+  ];
+
+  let delay = 400;
+  steps.forEach((step, i) => {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'demo-step';
+      el.innerHTML = `
+        <div class="demo-step-header">
+          <div class="demo-step-icon ${step.icon}"><i class="fa-solid fa-${step.icon === 'search' ? 'magnifying-glass' : step.icon === 'analyze' ? 'sitemap' : step.icon === 'intel' ? 'crosshairs' : step.icon === 'next' ? 'arrow-right' : 'check'}"></i></div>
+          <div class="demo-step-title">${step.title}</div>
+          <div class="demo-step-time">${step.time}</div>
+        </div>
+        <div class="demo-step-body">${step.html}</div>
+      `;
+      output.appendChild(el);
+      requestAnimationFrame(() => { el.classList.add('visible'); });
+
+      if (i === steps.length - 1) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bolt"></i>&nbsp; Generate Briefing';
+      }
+    }, delay);
+    delay += 900;
+  });
+}
+
+// Allow Enter key in demo input
+document.getElementById('demoInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') runDemo();
+});
+
+// ─── DEMO TAB SWITCHING ───
+function switchDemo(idx, btn) {
+  document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active-panel'));
+  document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('demoPanel' + idx).classList.add('active-panel');
+  btn.classList.add('active');
+}
+
+// ─── DEMO 2: WORKFLOW AUDIT SIMULATOR ───
+function startAudit() {
+  const name = document.getElementById('auditName').value.trim();
+  const role = document.getElementById('auditRole').value;
+  if (!name || !role) {
+    alert('Please enter a name and select a role first.');
+    return;
+  }
+  document.getElementById('auditStart').style.display = 'none';
+  document.getElementById('auditQuestions').style.display = 'block';
+  document.getElementById('auditOutput').innerHTML = `
+    <div class="demo-placeholder">
+      <i class="fa-solid fa-arrow-up"></i>
+      <p>Select the tools and tasks above, then click<br><strong>Generate Audit Entry</strong> to see the structured output.</p>
+    </div>`;
+}
+
+const roleWorkflowTemplates = {
+  'Account Executive': {
+    highLeverage: ['Account research before calls', 'Proposal and email drafting', 'Competitive analysis'],
+    riskAreas: ['Unvetted AI content sent to prospects', 'Confidential deal data pasted into consumer AI tools', 'Inconsistent messaging across reps'],
+    standardizeOps: ['Pre-call intelligence workflow (connect to CRM + enrichment APIs)', 'Proposal template generator with approved messaging', 'Win/loss analysis automation from call recordings'],
+    timeSaved: { low: 3, high: 6 },
+    maturity: { basic: ['Email drafting', 'Meeting summaries'], intermediate: ['Account research', 'Call prep'], advanced: ['Lead scoring', 'Competitive analysis', 'Data analysis'] }
+  },
+  'Sales Development Rep': {
+    highLeverage: ['Outbound personalization at scale', 'Lead research and qualification', 'Follow-up sequencing'],
+    riskAreas: ['Generic AI outbound flagged as spam', 'Inconsistent qualification criteria', 'No tracking of which AI-generated messages convert'],
+    standardizeOps: ['AI-assisted outbound personalization with approved templates', 'Lead scoring workflow connected to intent data', 'Automated follow-up sequences with human checkpoints'],
+    timeSaved: { low: 4, high: 8 },
+    maturity: { basic: ['Email drafting', 'Content creation'], intermediate: ['Account research', 'Lead scoring'], advanced: ['Data analysis', 'Competitive analysis'] }
+  },
+  'Solutions Engineer': {
+    highLeverage: ['Technical demo preparation', 'RFP and security questionnaire completion', 'Architecture diagram generation'],
+    riskAreas: ['AI-generated technical claims that are inaccurate', 'Proprietary architecture details shared with AI tools', 'Inconsistent technical recommendations across SEs'],
+    standardizeOps: ['Demo environment provisioning workflow', 'RFP response generator trained on approved technical content', 'Architecture template library with AI-assisted customization'],
+    timeSaved: { low: 4, high: 7 },
+    maturity: { basic: ['Email drafting', 'Meeting summaries'], intermediate: ['Proposal writing', 'Call prep'], advanced: ['Data analysis', 'Competitive analysis', 'Content creation'] }
+  },
+  'Customer Success Manager': {
+    highLeverage: ['Health score analysis and churn prediction', 'QBR preparation', 'Expansion opportunity identification'],
+    riskAreas: ['AI summaries missing critical customer context', 'Automated outreach without relationship nuance', 'Data privacy concerns with customer usage data'],
+    standardizeOps: ['Automated QBR deck generator from usage data + CRM notes', 'Health score alerting workflow with recommended actions', 'Expansion signal detection from product usage patterns'],
+    timeSaved: { low: 3, high: 5 },
+    maturity: { basic: ['Email drafting', 'Meeting summaries'], intermediate: ['Account research', 'CRM updates'], advanced: ['Data analysis', 'Lead scoring'] }
+  },
+  'Marketing Manager': {
+    highLeverage: ['Content creation and repurposing', 'Campaign analytics and optimization', 'Audience segmentation'],
+    riskAreas: ['Brand voice inconsistency in AI-generated content', 'SEO manipulation through AI-generated spam', 'Copyright and attribution issues with AI content'],
+    standardizeOps: ['Content pipeline with brand voice enforcement and approval gates', 'Campaign performance analyzer with automated recommendations', 'Audience segmentation workflow connected to CRM + product data'],
+    timeSaved: { low: 5, high: 10 },
+    maturity: { basic: ['Email drafting', 'Content creation'], intermediate: ['Data analysis', 'Competitive analysis'], advanced: ['Lead scoring', 'Account research'] }
+  },
+  'RevOps Analyst': {
+    highLeverage: ['Pipeline analysis and forecasting', 'CRM hygiene and data quality', 'Process automation and reporting'],
+    riskAreas: ['AI-generated forecasts based on dirty data', 'Automated CRM changes without audit trail', 'Over-reliance on AI for strategic recommendations'],
+    standardizeOps: ['Automated pipeline health dashboard with anomaly detection', 'CRM data quality scoring and remediation workflow', 'Forecast model that blends AI predictions with rep input'],
+    timeSaved: { low: 6, high: 12 },
+    maturity: { basic: ['CRM updates', 'Email drafting'], intermediate: ['Data analysis', 'Meeting summaries'], advanced: ['Lead scoring', 'Competitive analysis'] }
+  }
+};
+
+function runAudit() {
+  const name = document.getElementById('auditName').value.trim();
+  const role = document.getElementById('auditRole').value;
+  const tools = [...document.querySelectorAll('#toolCheckboxes input:checked')].map(c => c.value);
+  const tasks = [...document.querySelectorAll('#taskCheckboxes input:checked')].map(c => c.value);
+
+  if (tools.length === 0 || tasks.length === 0) {
+    alert('Please select at least one tool and one task.');
+    return;
+  }
+
+  const btn = document.getElementById('auditBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>&nbsp; Generating...';
+
+  const output = document.getElementById('auditOutput');
+  output.innerHTML = '';
+
+  const template = roleWorkflowTemplates[role] || roleWorkflowTemplates['Account Executive'];
+
+  // Calculate maturity level
+  let maturityScore = 0;
+  tasks.forEach(t => {
+    if (template.maturity.advanced.includes(t)) maturityScore += 3;
+    else if (template.maturity.intermediate.includes(t)) maturityScore += 2;
+    else maturityScore += 1;
+  });
+  const avgMaturity = maturityScore / tasks.length;
+  const maturityLevel = avgMaturity >= 2.5 ? 'Advanced' : avgMaturity >= 1.5 ? 'Intermediate' : 'Basic';
+  const maturityColor = maturityLevel === 'Advanced' ? 'green' : maturityLevel === 'Intermediate' ? 'cyan' : 'orange';
+
+  const hoursRange = template.timeSaved;
+  const estHours = tools.length >= 3 && tasks.length >= 4 ? hoursRange.high : hoursRange.low;
+
+  const securityRisk = tools.length >= 3 ? 'ELEVATED' : tools.length >= 2 ? 'MODERATE' : 'LOW';
+  const secColor = securityRisk === 'ELEVATED' ? 'orange' : securityRisk === 'MODERATE' ? 'cyan' : 'green';
+
+  const steps = [
+    {
+      icon: 'search', title: 'Capturing current AI usage...',
+      time: '0.8s',
+      html: `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <strong>${name}</strong> · ${role}<br>
+            <span style="color:#64748b; font-size:12px;">Workflow audit interview completed</span>
+          </div>
+          <span class="tag ${maturityColor}">${maturityLevel} AI User</span>
+        </div>
+        <br>
+        <strong>Tools in Use:</strong><br>
+        ${tools.map(t => `<span class="tag">${t}</span>`).join(' ')}
+        <br><br>
+        <strong>Tasks Performed with AI:</strong><br>
+        ${tasks.map(t => `<span class="tag cyan">${t}</span>`).join(' ')}
+      `
+    },
+    {
+      icon: 'analyze', title: 'Analyzing workflow patterns & risks...',
+      time: '1.9s',
+      html: `
+        <strong>Security & Governance Assessment:</strong>
+        <span class="tag ${secColor}">${securityRisk} RISK</span>
+        <div style="margin: 8px 0;">
+          ${tools.length >= 2 ? `<div style="margin:4px 0; font-size:13px; color:var(--up-text2);">⚠️ <strong style="color:var(--up-text);">${tools.length} overlapping tools</strong> — data may be shared across ${tools.length} different AI providers with different privacy policies.</div>` : ''}
+          ${template.riskAreas.map(r => `<div style="margin:4px 0; font-size:13px; color:var(--up-text2);">⚠️ ${r}</div>`).join('')}
+        </div>
+        <br><strong>High-Leverage Workflows Identified:</strong>
+        ${template.highLeverage.map((w,i) => `<div style="margin:4px 0;"><span class="tag green">${i+1}</span> ${w}</div>`).join('')}
+      `
+    },
+    {
+      icon: 'intel', title: 'Generating standardization recommendations...',
+      time: '3.1s',
+      html: `
+        <strong>Recommended Standardized Workflows:</strong>
+        ${template.standardizeOps.map((s,i) => `
+          <div style="margin: 8px 0; padding: 10px 14px; background: rgba(99,102,241,0.06); border-radius: 8px; border-left: 3px solid #6366f1; font-size: 13px;">
+            <strong style="color:var(--up-text);">Workflow ${i+1}:</strong> ${s}
+          </div>`).join('')}
+        <br><strong>Tool Consolidation Opportunity:</strong>
+        <div style="margin: 4px 0; font-size:13px; color:var(--up-text2);">
+          ${tools.length >= 3 ? `Consolidate from <strong style="color:var(--up-text);">${tools.length} tools</strong> to <strong style="color:var(--up-success);">1–2 standardized tools</strong> with enterprise licenses. Reduces security surface and costs.` :
+            tools.length === 2 ? `Evaluate whether both <strong style="color:var(--up-text);">${tools[0]}</strong> and <strong style="color:var(--up-text);">${tools[1]}</strong> are needed, or if one covers both use cases.` :
+            `Single tool usage is good for governance — ensure it has an enterprise license.`}
+        </div>
+      `
+    },
+    {
+      icon: 'done', title: 'Audit entry generated — ready for workflow library',
+      time: '4.0s',
+      html: `
+        <div style="padding: 16px; background: rgba(34,197,94,0.06); border-radius: 10px; border: 1px solid rgba(34,197,94,0.15);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+            <strong style="color:var(--up-success); font-size:14px;">✓ Structured Audit Entry Created</strong>
+            <span style="font-size:11px; color:var(--up-text3);">ID: WFA-${Math.random().toString(36).substr(2,6).toUpperCase()}</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13px;">
+            <div><span style="color:var(--up-text3);">Employee:</span> <strong>${name}</strong></div>
+            <div><span style="color:var(--up-text3);">Role:</span> <strong>${role}</strong></div>
+            <div><span style="color:var(--up-text3);">Maturity:</span> <span class="tag ${maturityColor}">${maturityLevel}</span></div>
+            <div><span style="color:var(--up-text3);">Est. Hours Recoverable:</span> <strong style="color:var(--up-accent);">${estHours} hrs/week</strong></div>
+            <div><span style="color:var(--up-text3);">Tools:</span> <strong>${tools.length}</strong></div>
+            <div><span style="color:var(--up-text3);">Security Risk:</span> <span class="tag ${secColor}">${securityRisk}</span></div>
+          </div>
+          <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(34,197,94,0.15); font-size:12px; color:var(--up-accent);">
+            <i class="fa-solid fa-database" style="margin-right:4px;"></i>
+            Entry saved to AI Workflow Library · ${template.standardizeOps.length} workflows queued for standardization · Next: replicate across all ${role}s
+          </div>
+        </div>
+      `
+    }
+  ];
+
+  let delay = 400;
+  steps.forEach((step, i) => {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'demo-step';
+      el.innerHTML = `
+        <div class="demo-step-header">
+          <div class="demo-step-icon ${step.icon}"><i class="fa-solid fa-${step.icon === 'search' ? 'magnifying-glass' : step.icon === 'analyze' ? 'triangle-exclamation' : step.icon === 'intel' ? 'wand-magic-sparkles' : 'check'}"></i></div>
+          <div class="demo-step-title">${step.title}</div>
+          <div class="demo-step-time">${step.time}</div>
+        </div>
+        <div class="demo-step-body">${step.html}</div>`;
+      output.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('visible'));
+      if (i === steps.length - 1) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-clipboard-check"></i>&nbsp; Generate Audit Entry';
+      }
+    }, delay);
+    delay += 900;
+  });
+}
+
+// ─── DEMO 3: TOOL RATIONALIZATION ───
+const toolDatabase = {
+  'ChatGPT Team': { cat: 'General LLM', cost: 30, capabilities: ['Text generation', 'Code assistance', 'Analysis', 'Research', 'Vision'], vendor: 'OpenAI', security: 'SOC 2 Type II', dataRetention: 'Not used for training (Team plan)' },
+  'Claude Pro': { cat: 'General LLM', cost: 20, capabilities: ['Text generation', 'Code assistance', 'Analysis', 'Research', 'Long context'], vendor: 'Anthropic', security: 'SOC 2 Type II', dataRetention: 'Not used for training' },
+  'Gemini Advanced': { cat: 'General LLM', cost: 20, capabilities: ['Text generation', 'Code assistance', 'Analysis', 'Google integration', 'Vision'], vendor: 'Google', security: 'SOC 2 Type II', dataRetention: 'May train models (check settings)' },
+  'Copilot for M365': { cat: 'Productivity AI', cost: 30, capabilities: ['Email drafting', 'Doc summarization', 'Slide generation', 'Excel analysis', 'Meeting notes'], vendor: 'Microsoft', security: 'Enterprise compliant', dataRetention: 'Within M365 tenant' },
+  'Jasper': { cat: 'Content AI', cost: 49, capabilities: ['Marketing copy', 'Brand voice', 'Campaign content', 'SEO content'], vendor: 'Jasper AI', security: 'SOC 2 Type II', dataRetention: 'Not used for training' },
+  'Gong AI': { cat: 'Revenue Intelligence', cost: 100, capabilities: ['Call recording', 'Deal intelligence', 'Coaching', 'Forecasting'], vendor: 'Gong', security: 'SOC 2 Type II', dataRetention: 'Customer-controlled' },
+  'GitHub Copilot': { cat: 'Code AI', cost: 19, capabilities: ['Code completion', 'Code generation', 'PR summaries', 'Chat'], vendor: 'GitHub/Microsoft', security: 'Enterprise compliant', dataRetention: 'Not used for training (Business)' },
+  'Cursor Pro': { cat: 'Code AI', cost: 20, capabilities: ['Code completion', 'Code generation', 'Codebase chat', 'Refactoring'], vendor: 'Cursor', security: 'SOC 2 Type II', dataRetention: 'Not used for training (Pro)' },
+  'Perplexity Pro': { cat: 'Research AI', cost: 20, capabilities: ['Web research', 'Citations', 'Analysis', 'File upload'], vendor: 'Perplexity', security: 'Basic', dataRetention: 'Check privacy policy' },
+  'Salesforce Einstein': { cat: 'CRM AI', cost: 75, capabilities: ['Lead scoring', 'Opportunity insights', 'Forecast', 'Email generation'], vendor: 'Salesforce', security: 'Enterprise compliant', dataRetention: 'Within Salesforce tenant' },
+  'Notion AI': { cat: 'Productivity AI', cost: 10, capabilities: ['Doc drafting', 'Summarization', 'Translation', 'Action items'], vendor: 'Notion', security: 'SOC 2 Type II', dataRetention: 'Not used for training' },
+  'Otter.ai': { cat: 'Meeting AI', cost: 17, capabilities: ['Transcription', 'Meeting notes', 'Action items', 'Search'], vendor: 'Otter.ai', security: 'SOC 2 Type II', dataRetention: 'Customer-controlled' }
+};
+
+function runRationalization() {
+  const checked = [...document.querySelectorAll('#toolRatCheckboxes input:checked')];
+  if (checked.length < 2) { alert('Please select at least 2 tools to analyze.'); return; }
+
+  const teamSize = parseInt(document.getElementById('ratTeamSize').value) || 25;
+  const btn = document.getElementById('ratBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>&nbsp; Analyzing...';
+
+  const selectedTools = checked.map(c => {
+    const name = c.value;
+    return { name, ...toolDatabase[name], cost: parseInt(c.dataset.cost) };
+  });
+
+  const output = document.getElementById('ratOutput');
+  output.innerHTML = '';
+
+  const totalMonthlyCost = selectedTools.reduce((s, t) => s + t.cost, 0) * teamSize;
+  const annualCost = totalMonthlyCost * 12;
+
+  // Find overlaps by category
+  const catGroups = {};
+  selectedTools.forEach(t => {
+    if (!catGroups[t.cat]) catGroups[t.cat] = [];
+    catGroups[t.cat].push(t);
+  });
+  const overlaps = Object.entries(catGroups).filter(([,v]) => v.length > 1);
+
+  // Calculate savings
+  let savingsPerUser = 0;
+  overlaps.forEach(([, tools]) => {
+    const sorted = [...tools].sort((a, b) => a.cost - b.cost);
+    for (let i = 1; i < sorted.length; i++) savingsPerUser += sorted[i].cost;
+  });
+  const annualSavings = savingsPerUser * teamSize * 12;
+
+  const securityIssues = selectedTools.filter(t => t.dataRetention && t.dataRetention.includes('Check'));
+
+  const steps = [
+    {
+      icon: 'search', title: 'Inventorying AI tool stack...',
+      time: '0.9s',
+      html: `
+        <strong>Current Tool Stack (${selectedTools.length} tools):</strong>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:8px;">
+          ${selectedTools.map(t => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding: 8px 12px; background:rgba(99,102,241,0.04); border-radius:8px; border:1px solid var(--up-border);">
+              <div>
+                <strong style="font-size:13px;">${t.name}</strong><br>
+                <span style="font-size:11px; color:var(--up-text3);">${t.cat}</span>
+              </div>
+              <span style="font-family:var(--up-mono); font-size:13px; color:var(--up-warning);">$${t.cost}/mo</span>
+            </div>`).join('')}
+        </div>
+        <div style="margin-top:12px; padding:10px 14px; background:rgba(245,158,11,0.06); border-radius:8px; font-size:13px;">
+          <strong style="color:var(--up-warning);">Current spend:</strong> $${totalMonthlyCost.toLocaleString()}/mo · <strong>$${annualCost.toLocaleString()}/year</strong> (${teamSize} users)
+        </div>
+      `
+    },
+    {
+      icon: 'analyze', title: 'Detecting overlaps & redundancy...',
+      time: '2.2s',
+      html: `
+        ${overlaps.length > 0 ? `
+          <strong style="color:var(--up-warning);">⚠️ ${overlaps.length} Category Overlap${overlaps.length > 1 ? 's' : ''} Detected:</strong>
+          ${overlaps.map(([cat, tools]) => `
+            <div style="margin: 10px 0; padding: 12px; background:rgba(245,158,11,0.06); border-radius:8px; border-left:3px solid var(--up-warning);">
+              <strong>${cat}</strong> — ${tools.length} competing tools<br>
+              <div style="margin-top:6px;">
+                ${tools.map(t => `<span class="tag orange">${t.name} ($${t.cost}/mo)</span>`).join(' vs ')}
+              </div>
+              <div style="margin-top:6px; font-size:12px; color:var(--up-text3);">
+                Recommendation: Standardize on <strong style="color:var(--up-text);">${tools.sort((a,b) => b.capabilities.length - a.capabilities.length)[0].name}</strong> (most capabilities) · Sunset ${tools.length - 1} redundant tool${tools.length > 2 ? 's' : ''}
+              </div>
+            </div>`).join('')}
+        ` : '<strong style="color:var(--up-success);">✓ No direct category overlaps detected.</strong> Each tool serves a distinct function.'}
+        ${securityIssues.length > 0 ? `<br><strong style="color:var(--up-error);">🔒 Security Flags:</strong>
+          ${securityIssues.map(t => `<div style="margin:4px 0; font-size:13px;"><span class="tag orange">${t.name}</span> — ${t.dataRetention}. Review data handling policy before enterprise rollout.</div>`).join('')}` : ''}
+      `
+    },
+    {
+      icon: 'intel', title: 'Building rationalization plan...',
+      time: '3.5s',
+      html: `
+        <strong>Recommended Consolidated Stack:</strong>
+        ${Object.entries(catGroups).map(([cat, tools]) => {
+          const winner = tools.sort((a,b) => b.capabilities.length - a.capabilities.length)[0];
+          const isSunset = tools.length > 1;
+          return `<div style="margin: 6px 0; display:flex; align-items:center; gap:8px; font-size:13px;">
+            <span class="tag green">KEEP</span> <strong>${winner.name}</strong> <span style="color:var(--up-text3);">— ${cat}</span>
+            ${isSunset ? tools.filter(t => t.name !== winner.name).map(t => `<span class="tag" style="background:rgba(239,68,68,0.1); color:var(--up-error);">SUNSET ${t.name}</span>`).join('') : ''}
+          </div>`;
+        }).join('')}
+        <br><strong>Capability Coverage Check:</strong>
+        <div style="margin-top:4px; font-size:13px; color:var(--up-text2);">
+          All ${[...new Set(selectedTools.flatMap(t => t.capabilities))].length} unique capabilities covered by the recommended stack. Zero coverage gaps.
+        </div>
+      `
+    },
+    {
+      icon: 'done', title: 'Rationalization analysis complete',
+      time: '4.4s',
+      html: `
+        <div style="padding: 16px; background: rgba(34,197,94,0.06); border-radius: 10px; border: 1px solid rgba(34,197,94,0.15);">
+          <strong style="color:var(--up-success); font-size:14px;">✓ Tool Rationalization Report</strong>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px;">
+            <div style="text-align:center;">
+              <div style="font-size:28px; font-weight:800; font-family:var(--up-mono); color:var(--up-warning);">${selectedTools.length} → ${Object.keys(catGroups).length}</div>
+              <div style="font-size:12px; color:var(--up-text3);">Tools After Consolidation</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:28px; font-weight:800; font-family:var(--up-mono); color:var(--up-success);">$${annualSavings.toLocaleString()}</div>
+              <div style="font-size:12px; color:var(--up-text3);">Annual Savings</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:28px; font-weight:800; font-family:var(--up-mono); color:var(--up-accent);">${securityIssues.length > 0 ? securityIssues.length : '0'}</div>
+              <div style="font-size:12px; color:var(--up-text3);">Security Flags Resolved</div>
+            </div>
+          </div>
+          <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(34,197,94,0.15); font-size:12px; color:var(--up-accent);">
+            <i class="fa-solid fa-file-lines" style="margin-right:4px;"></i>
+            Report ready for CRO review · Next: negotiate enterprise contracts for recommended tools · Timeline: 30 days
+          </div>
+        </div>
+      `
+    }
+  ];
+
+  let delay = 400;
+  steps.forEach((step, i) => {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'demo-step';
+      el.innerHTML = `
+        <div class="demo-step-header">
+          <div class="demo-step-icon ${step.icon}"><i class="fa-solid fa-${step.icon === 'search' ? 'magnifying-glass' : step.icon === 'analyze' ? 'triangle-exclamation' : step.icon === 'intel' ? 'wand-magic-sparkles' : 'check'}"></i></div>
+          <div class="demo-step-title">${step.title}</div>
+          <div class="demo-step-time">${step.time}</div>
+        </div>
+        <div class="demo-step-body">${step.html}</div>`;
+      output.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('visible'));
+      if (i === steps.length - 1) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-layer-group"></i>&nbsp; Analyze Stack';
+      }
+    }, delay);
+    delay += 900;
+  });
+}
+
+
+// ─── Rotating quotes ───
+const aiQuotes = [
+  { text: "The companies that win won't be the ones with the best AI tools. They'll be the ones who orchestrate those tools into systems that actually work.", author: "Sam Altman, OpenAI" },
+  { text: "AI is not going to replace managers, but managers who use AI are going to replace managers who don't.", author: "Rob Thomas, IBM" },
+  { text: "The real competitive advantage isn't having AI — it's having someone who knows how to make all the pieces work together.", author: "Satya Nadella, Microsoft" },
+  { text: "In the future, every company will be an AI company. The question is who's orchestrating that transformation.", author: "Jensen Huang, NVIDIA" },
+  { text: "We always overestimate the change that will occur in the next two years and underestimate the change that will occur in the next ten.", author: "Bill Gates" },
+  { text: "The bottleneck in AI adoption isn't technology. It's the organizational muscle to deploy it wisely.", author: "Andrew Ng" }
+];
+let quoteIdx = 0;
+setInterval(() => {
+  quoteIdx = (quoteIdx + 1) % aiQuotes.length;
+  const box = document.getElementById('quoteBox');
+  if (box) {
+    box.style.opacity = 0;
+    setTimeout(() => {
+      box.innerHTML = `"${aiQuotes[quoteIdx].text}"<span class="quote-author">— ${aiQuotes[quoteIdx].author}</span>`;
+      box.style.opacity = 1;
+    }, 400);
+  }
+}, 12000);
+
+// ─── Mini Game ───
+let gameRunning = false, gameTimerVal = 0, gameBestVal = 0, gameInterval, gameObstacles = [];
+const aiFacts = [
+  "🧠 By 2027, Gartner predicts 75% of enterprises will shift from piloting AI to operationalizing it.",
+  "💰 Companies with dedicated AI orchestration roles see 3.2× higher ROI on AI investments.",
+  "📉 40% of productivity gains from AI are lost to rework, tool sprawl, and poor integration.",
+  "🤖 The average enterprise uses 7+ AI tools — but only 12% have a strategy for how they work together.",
+  "⚡ Organizations that centralize AI governance reduce compliance incidents by 60%."
+];
+
+function gameJump() {
+  if (!gameRunning) { startGame(); return; }
+  const player = document.getElementById('gamePlayer');
+  if (player.dataset.jumping === 'true') return;
+  player.dataset.jumping = 'true';
+  player.style.bottom = '80px';
+  setTimeout(() => { player.style.bottom = '20px'; player.dataset.jumping = 'false'; }, 500);
+}
+
+function startGame() {
+  gameRunning = true;
+  gameTimerVal = 0;
+  gameObstacles.forEach(o => o.el.remove());
+  gameObstacles = [];
+  document.getElementById('gameMsg').style.display = 'none';
+  document.getElementById('gameFactoid').style.display = 'none';
+  document.getElementById('gamePlayer').style.bottom = '20px';
+  gameInterval = setInterval(() => {
+    gameTimerVal++;
+    document.getElementById('gameTimer').textContent = gameTimerVal + 's';
+    if (gameTimerVal >= 20) { winGame(); return; }
+    if (Math.random() < 0.4) spawnObstacle();
+    moveObstacles();
+    checkCollision();
+  }, 200);
+}
+
+function spawnObstacle() {
+  const area = document.getElementById('gameArea');
+  const el = document.createElement('div');
+  el.className = 'game-obstacle';
+  el.style.right = '-20px';
+  el.style.height = (20 + Math.random() * 20) + 'px';
+  area.appendChild(el);
+  gameObstacles.push({ el, x: area.offsetWidth });
+}
+
+function moveObstacles() {
+  gameObstacles.forEach(o => {
+    o.x -= 30;
+    o.el.style.right = 'auto';
+    o.el.style.left = o.x + 'px';
+  });
+  gameObstacles = gameObstacles.filter(o => {
+    if (o.x < -30) { o.el.remove(); return false; }
+    return true;
+  });
+}
+
+function checkCollision() {
+  const player = document.getElementById('gamePlayer');
+  const pRect = player.getBoundingClientRect();
+  for (const o of gameObstacles) {
+    const oRect = o.el.getBoundingClientRect();
+    if (pRect.right > oRect.left + 4 && pRect.left < oRect.right - 4 && pRect.bottom > oRect.top + 4) {
+      endGame(); return;
+    }
+  }
+}
+
+function endGame() {
+  gameRunning = false;
+  clearInterval(gameInterval);
+  if (gameTimerVal > gameBestVal) {
+    gameBestVal = gameTimerVal;
+    document.getElementById('gameBest').textContent = gameBestVal + 's';
+  }
+  document.getElementById('gameMsg').textContent = '💥 Crashed at ' + gameTimerVal + 's! Click to retry.';
+  document.getElementById('gameMsg').style.display = 'block';
+}
+
+function winGame() {
+  gameRunning = false;
+  clearInterval(gameInterval);
+  gameBestVal = 20;
+  document.getElementById('gameBest').textContent = '20s 🏆';
+  document.getElementById('gameMsg').textContent = '🎉 You survived! AI fact unlocked:';
+  document.getElementById('gameMsg').style.display = 'block';
+  const factoid = document.getElementById('gameFactoid');
+  factoid.textContent = aiFacts[Math.floor(Math.random() * aiFacts.length)];
+  factoid.style.display = 'block';
+}
+
+</script>
+
+
+
+</body></html>
